@@ -1,0 +1,2347 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>St. George Holy Spirits — Πυρσινέλα 20, Ιωάννινα</title>
+<meta name="description" content="Καφές την αυγή. Negroni μετά τη δύση. Πυρσινέλα 20, Ιωάννινα." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap&subset=latin,greek" rel="stylesheet">
+
+<style>
+/* =========================================================
+   VARIABLES — tokens (palette, type, motion, spacing)
+   ========================================================= */
+:root{
+  /* ---- WARM TUNGSTEN · AMBER · OLEANDER ----
+     Tuned to the venue: warm paper by day, deep coffee-black by night,
+     a Negroni-amber accent that ties both states together, and a dusty
+     oleander rose used once as an editorial band. */
+
+  /* Day palette */
+  --bg-day:        #faf6ee;
+  --ink-day:       #14110d;
+  --block-day:     #efe9dc;
+  --block-2-day:   #ddd4be;
+  --line-day:      #b9ae93;
+
+  /* Night palette */
+  --bg-night:      #0d0a06;
+  --ink-night:     #f0e8d6;
+  --block-night:   #19140d;
+  --block-2-night: #2a2218;
+  --line-night:    #3d3424;
+
+  /* Live (driven by JS — start = day) */
+  --bg:        #faf6ee;
+  --ink:       #14110d;
+  --block:     #efe9dc;
+  --block-2:   #ddd4be;
+  --line:      #b9ae93;
+
+  /* Accent: warm Negroni amber. Rose: oleander, used once in the band. */
+  --accent:        #b8743a;
+  --accent-ink:    #faf6ee;
+  --rose:          #d8a5b0;
+  /* 0 = day hero photo, 1 = night hero (time scrubber) */
+  --hero-blend:    0;
+  --hero-scroll:   0;
+  --hero-shift:    0px;
+
+  /* Motion */
+  --fast: 250ms cubic-bezier(.4,0,.2,1);
+  --base: 600ms cubic-bezier(.22,1,.36,1);
+  --slow: 1200ms cubic-bezier(.22,1,.36,1);
+
+  /* Type */
+  --serif: "EB Garamond", "Cormorant Garamond", Georgia, serif;
+  --sans:  "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+
+  /* Layout */
+  --maxw: 1320px;
+  --pad-x: 64px;
+  --gap-section: 96px;
+}
+
+@media (max-width:880px){
+  :root{ --pad-x:24px; --gap-section:48px; }
+}
+
+/* =========================================================
+   RESET & BASE
+   ========================================================= */
+*,*::before,*::after{ box-sizing:border-box; }
+html,body{ margin:0; padding:0; }
+html{ scroll-behavior:auto; }
+body{
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.6;
+  color:var(--ink);
+  background:var(--bg);
+  transition: background-color var(--base), color var(--base);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  opacity:0;
+}
+body.is-ready{ opacity:1; transition: opacity 800ms ease, background-color var(--base), color var(--base); }
+
+img,svg{ display:block; max-width:100%; }
+a{ color:inherit; text-decoration:none; }
+button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; padding:0; }
+
+.shell{ max-width:var(--maxw); margin:0 auto; padding:0 var(--pad-x); }
+
+/* =========================================================
+   TYPE SYSTEM
+   ========================================================= */
+.display{
+  font-family:var(--serif);
+  font-weight:500;
+  line-height:.95;
+  letter-spacing:-0.02em;
+}
+.display-xl{ font-size: clamp(56px, 11vw, 156px); }
+.display-l { font-size: clamp(40px, 7vw, 96px); }
+.display-m { font-size: clamp(28px, 4vw, 44px); }
+
+.eyebrow{
+  font-family:var(--sans);
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:.14em;
+  font-weight:500;
+}
+.body-l{ font-size: 19px; line-height:1.55; }
+.tabular{ font-variant-numeric: tabular-nums; }
+
+/* Inline link underline draw */
+.ink-link{
+  position:relative;
+  background-image:linear-gradient(currentColor,currentColor);
+  background-size:0% 1px;
+  background-repeat:no-repeat;
+  background-position:0 100%;
+  padding-bottom:2px;
+  transition: background-size var(--base);
+}
+.ink-link:hover{ background-size:100% 1px; }
+
+/* =========================================================
+   NAV
+   ========================================================= */
+.nav{
+  position:fixed; top:0; left:0; right:0; z-index:70;
+  /* Self-contained contrast: readable on hero photo, day, and night body. */
+  --nav-surface: color-mix(in srgb, var(--bg-day) 82%, transparent);
+  --nav-ink: var(--ink-day);
+  --nav-line: color-mix(in srgb, var(--ink-day) 12%, transparent);
+  --nav-shadow: 0 1px 0 color-mix(in srgb, #fff 55%, transparent) inset,
+    0 10px 36px -10px rgba(0,0,0,.18);
+  background: var(--nav-surface);
+  backdrop-filter: blur(14px) saturate(1.15);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  border-bottom: 0.5px solid var(--nav-line);
+  color: var(--nav-ink);
+  box-shadow: var(--nav-shadow);
+  transition: background-color var(--fast), border-color var(--fast), color var(--fast), box-shadow var(--fast);
+}
+body.is-night .nav{
+  --nav-surface: color-mix(in srgb, var(--bg-night) 78%, transparent);
+  --nav-ink: var(--ink-night);
+  --nav-line: color-mix(in srgb, var(--ink-night) 14%, transparent);
+  --nav-shadow: 0 1px 0 color-mix(in srgb, #fff 6%, transparent) inset,
+    0 12px 40px -12px rgba(0,0,0,.45);
+}
+.nav.is-stuck{
+  --nav-surface: color-mix(in srgb, var(--bg-day) 90%, transparent);
+  border-bottom-color: color-mix(in srgb, var(--ink-day) 16%, transparent);
+}
+body.is-night .nav.is-stuck{
+  --nav-surface: color-mix(in srgb, var(--bg-night) 88%, transparent);
+  border-bottom-color: color-mix(in srgb, var(--ink-night) 18%, transparent);
+}
+.nav .brand{ color: var(--nav-ink); }
+.nav .scrubber .label{ color: var(--nav-ink); opacity: .55; }
+.nav .scrubber-rail{
+  background: color-mix(in srgb, var(--nav-ink) 22%, transparent);
+}
+.nav .scrubber-rail::after{
+  background: var(--nav-ink);
+  box-shadow: inset -2px -1px 0 0 color-mix(in srgb, var(--nav-surface) 65%, transparent);
+}
+.nav .lang button{ color: var(--nav-ink); }
+.nav .lang button.is-on{ color: var(--accent); }
+.nav .lang .sep{ color: var(--nav-ink); opacity: .35; }
+.nav-inner{
+  height:72px;
+  display:flex; align-items:center; gap:32px;
+}
+.brand{
+  font-family:var(--serif);
+  font-size:20px;
+  letter-spacing:-0.01em;
+  display:flex; align-items:baseline; gap:8px;
+  flex:0 0 auto;
+}
+.brand .saint{ font-style:italic; }
+.brand .dot{
+  width:4px; height:4px; border-radius:50%;
+  background:var(--accent); display:inline-block;
+  transform: translateY(-3px);
+}
+.nav-links{
+  display:flex; align-items:center; gap:28px;
+  margin-left:24px;
+}
+.nav-links a{
+  font-size:12px; text-transform:uppercase; letter-spacing:.14em;
+  color: var(--nav-ink);
+  opacity:.72;
+  transition: opacity var(--fast);
+}
+.nav-links a:hover{ opacity:1; }
+.nav-right{
+  margin-left:auto;
+  display:flex; align-items:center; gap:20px;
+}
+
+/* Scrubber */
+.scrubber{
+  display:flex; align-items:center; gap:10px;
+}
+.scrubber .label{
+  font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+  opacity:.6; min-width:38px; text-align:right;
+  font-variant-numeric: tabular-nums;
+}
+.scrubber-track{
+  position:relative;
+  width:210px; height:32px;
+  display:flex; align-items:center;
+  padding: 0 14px;
+  cursor:grab;
+  user-select:none;
+  touch-action: none;
+}
+.scrubber-track.is-dragging{ cursor:grabbing; }
+.scrubber-track.is-dragging .scrubber-knob{
+  transition: none;
+}
+.scrubber-track:active{ cursor:grabbing; }
+.scrubber-rail{
+  position:absolute; left:14px; right:14px; top:50%;
+  height:1.5px; transform:translateY(-50%);
+  background: color-mix(in srgb, var(--ink) 22%, transparent);
+  border-radius: 2px;
+}
+.scrubber-rail::before{
+  content:""; position:absolute; left:-12px; top:50%;
+  width:9px; height:9px; border-radius:50%;
+  background: radial-gradient(circle at 35% 35%, #ffd687 0%, #e8a23a 65%, transparent 70%);
+  transform: translateY(-50%);
+  box-shadow: 0 0 8px color-mix(in srgb, #f7c66b 70%, transparent);
+}
+.scrubber-rail::after{
+  content:""; position:absolute; right:-12px; top:50%;
+  width:9px; height:9px; border-radius:50%;
+  background: var(--ink);
+  box-shadow: inset -2px -1px 0 0 color-mix(in srgb, var(--bg) 70%, transparent);
+  transform: translateY(-50%);
+}
+.scrubber-knob{
+  position:absolute; top:50%;
+  width:16px; height:16px; border-radius:50%;
+  background:var(--accent);
+  transform: translate(-50%, -50%);
+  box-shadow:
+    0 0 0 5px color-mix(in srgb, var(--accent) 18%, transparent),
+    0 2px 6px color-mix(in srgb, var(--ink) 30%, transparent);
+  transition: box-shadow var(--fast), transform var(--fast);
+}
+.scrubber-track:hover .scrubber-knob{
+  box-shadow:
+    0 0 0 7px color-mix(in srgb, var(--accent) 24%, transparent),
+    0 2px 8px color-mix(in srgb, var(--ink) 40%, transparent);
+}
+.scrubber-track:active .scrubber-knob{
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+/* Lang toggle */
+.lang{
+  display:flex; gap:0;
+  font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+}
+.lang button{
+  padding:6px 4px;
+  opacity:.4;
+  transition: opacity var(--fast);
+  position:relative;
+}
+.lang button.is-on{ opacity:1; color:var(--accent); }
+.lang .sep{ opacity:.3; padding:0 2px; align-self:center; }
+
+.nav-cta{
+  font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+  padding:10px 16px;
+  background:var(--accent);
+  color:var(--accent-ink);
+  transition: transform var(--base), background-color var(--base);
+}
+.nav-cta:hover{ transform: translateY(-1px); }
+
+@media (max-width:880px){
+  .nav-links, .scrubber{ display:none; }
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero{
+  position:relative;
+  min-height: 100vh;
+  background: #0c0a08;
+  color: var(--bg-day);
+  overflow:hidden;
+  padding: 96px var(--pad-x) 96px;
+  display:flex; flex-direction:column;
+  isolation:isolate;
+}
+.hero-media{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+}
+.hero-video-wrap{
+  position:absolute;
+  inset:0;
+  z-index:2;
+  overflow:hidden;
+}
+.hero-video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position: 50% 45%;
+  transform: scale(calc(1.03 + var(--hero-scroll) * 0.07));
+  filter: saturate(1.08) contrast(1.07) brightness(.8);
+  opacity: .78;
+}
+.hero-photo-stack{
+  position:absolute;
+  inset:0;
+}
+.hero-layer{
+  position:absolute;
+  inset:0;
+  transition: opacity 0.5s cubic-bezier(.22,1,.36,1);
+}
+.hero-layer picture,
+.hero-layer img{
+  width:100%;
+  height:100%;
+  object-fit: cover;
+  object-position: 52% 42%;
+}
+.hero-layer--day{
+  opacity: calc(1 - var(--hero-blend));
+}
+.hero-layer--night{
+  opacity: var(--hero-blend);
+}
+.hero-scrim{
+  position:absolute;
+  inset:0;
+  z-index:3;
+  pointer-events:none;
+  background:
+    linear-gradient(105deg,
+      rgba(8,6,5,.9) 0%,
+      rgba(8,6,5,.58) 38%,
+      rgba(8,6,5,.34) 66%,
+      rgba(8,6,5,.54) 100%),
+    linear-gradient(to top, rgba(6,5,4,.92) 0%, rgba(6,5,4,.4) 35%, transparent 58%);
+}
+.hero-grain{
+  position:absolute;
+  inset:-40px;
+  z-index:4;
+  pointer-events:none;
+  opacity:.11;
+  mix-blend-mode: soft-light;
+  background-image:
+    radial-gradient(circle at 20% 35%, rgba(255,255,255,.26) 0 1px, transparent 1.2px),
+    radial-gradient(circle at 74% 62%, rgba(255,255,255,.2) 0 .9px, transparent 1.1px),
+    radial-gradient(circle at 44% 78%, rgba(255,255,255,.16) 0 .8px, transparent 1px);
+  background-size: 3px 3px, 4px 4px, 5px 5px;
+}
+.hero-inner{
+  max-width:var(--maxw);
+  margin:0 auto;
+  width:100%;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  align-items:flex-start;
+  padding-top: 72px;
+  position:relative;
+  z-index:2;
+  text-align: left;
+}
+.hero-headline-block{
+  position:relative;
+  z-index:4;
+  max-width: min(420px, 92vw);
+  margin-inline: 0;
+  transform: translateY(var(--hero-shift));
+  will-change: transform;
+}
+.hero-eyebrow{
+  font-size:11px; letter-spacing:.16em; text-transform:uppercase;
+  color: color-mix(in srgb, var(--bg-day) 62%, transparent);
+  display:flex; align-items:center; gap:10px;
+  margin-bottom: 20px;
+}
+.hero-eyebrow::before{
+  content:""; width:20px; height:1px; background:var(--accent);
+}
+.hero h1{
+  font-family:var(--serif);
+  font-weight:500;
+  font-size: clamp(30px, 3.6vw, 56px);
+  line-height:1.05;
+  letter-spacing:-0.02em;
+  margin:0 0 20px;
+  color: var(--bg-day);
+}
+.hero h1 .it{ font-style:italic; color: color-mix(in srgb, var(--bg-day) 90%, var(--accent) 10%); }
+.hero-sub{
+  font-size: clamp(13px, 1.05vw, 15px);
+  line-height:1.55;
+  letter-spacing:.02em;
+  color: color-mix(in srgb, var(--bg-day) 68%, transparent);
+  max-width: 32em;
+  margin: 0 0 28px;
+}
+.hero-cta{
+  display:inline-flex; align-items:center; gap:12px;
+  padding: 11px 18px;
+  border:0.5px solid color-mix(in srgb, var(--bg-day) 38%, transparent);
+  color:var(--bg-day);
+  font-size:11px; letter-spacing:.16em; text-transform:uppercase;
+  transition: background-color var(--base), color var(--base), border-color var(--base);
+}
+.hero-cta .arrow{
+  width:24px; height:1px; background:var(--accent); position:relative;
+  transition: transform var(--base);
+}
+.hero-cta .arrow::after{
+  content:""; position:absolute; right:0; top:-3px;
+  width:7px; height:7px; border-right:1px solid var(--accent); border-top:1px solid var(--accent);
+  transform: rotate(45deg);
+}
+.hero-cta:hover{ background: var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+.hero-cta:hover .arrow{ transform: translateX(6px); background:var(--accent-ink); }
+.hero-cta:hover .arrow::after{ border-color:var(--accent-ink); }
+
+/* Hero meta corners */
+.hero-meta{
+  position:absolute;
+  top: 96px; left: 0; right: auto;
+  z-index: 5;
+  font-size:10px; letter-spacing:.16em; text-transform:uppercase;
+  color: color-mix(in srgb, var(--bg-day) 52%, transparent);
+  text-align:left;
+  line-height:1.85;
+  transform: translateY(calc(var(--hero-shift) * .38));
+}
+.hero-meta .row{ display:block; }
+.hero-meta .accent{ color:var(--accent); }
+
+.hero-bottom-meta{
+  margin-top: 28px;
+  font-size:10px; letter-spacing:.16em; text-transform:uppercase;
+  color: color-mix(in srgb, var(--bg-day) 48%, transparent);
+  text-align:left;
+  line-height:1.85;
+  max-width: min(420px, 88vw);
+}
+@media (max-width:880px){
+  .hero-layer img{ object-position: 48% 38%; }
+  .hero-video{ object-position: 56% 45%; opacity:.68; }
+  .hero-grain{ opacity:.08; }
+  .hero-headline-block{ max-width: min(460px, 94vw); }
+}
+@media (prefers-reduced-motion: reduce){
+  .hero-layer{ transition: none; }
+  .hero-video{ transform:none; }
+  .hero-meta,.hero-headline-block{ transform:none; }
+}
+
+/* =========================================================
+   QUICK INFO STRIP
+   ========================================================= */
+.quick{
+  border-top: 0.5px solid var(--line);
+  border-bottom: 0.5px solid var(--line);
+  padding: 28px 0;
+  margin-top: var(--gap-section);
+}
+.quick-grid{
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap:0;
+}
+.quick-cell{
+  position:relative;
+  padding: 12px 24px;
+  display:flex; align-items:flex-start; gap:14px;
+  border-right: 0.5px solid var(--line);
+}
+.quick-cell:last-child{ border-right:0; }
+.quick-cell::before{
+  content:""; width:6px; height:6px; border-radius:50%;
+  background:var(--accent); margin-top:8px; flex:0 0 auto;
+}
+.quick-cell .label{
+  font-size:10px; letter-spacing:.14em; text-transform:uppercase;
+  opacity:.55; margin-bottom:4px;
+}
+.quick-cell .value{
+  font-size:14px; line-height:1.4; font-weight:500;
+}
+@media (max-width:880px){
+  .quick-grid{ grid-template-columns:1fr 1fr; }
+  .quick-cell{ border-bottom: 0.5px solid var(--line); }
+  .quick-cell:nth-child(2){ border-right:0; }
+  .quick-cell:nth-child(3),.quick-cell:nth-child(4){ border-bottom:0; }
+}
+
+/* =========================================================
+   SECTION COMMON
+   ========================================================= */
+section.s{
+  padding: var(--gap-section) 0;
+  position:relative;
+}
+.s-head{
+  display:flex; align-items:baseline; gap:24px;
+  margin-bottom: 56px;
+}
+.s-num{
+  font-family:var(--serif); font-style:italic;
+  font-size:18px;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.s-eyebrow{
+  font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+  opacity:.55;
+}
+.s-rule{
+  flex:1; height:1px;
+  background: color-mix(in srgb, var(--line) 70%, transparent);
+}
+
+/* =========================================================
+   THE PLACE
+   ========================================================= */
+.place-grid{
+  display:grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 64px;
+  align-items:start;
+}
+.place-text h2{
+  font-family:var(--serif);
+  font-weight:500;
+  font-size: clamp(36px, 5.5vw, 72px);
+  line-height:.98;
+  letter-spacing:-0.02em;
+  margin: 0 0 32px;
+}
+.place-text h2 .it{ font-style:italic; }
+.place-body p{
+  font-size: 17px; line-height: 1.7;
+  margin: 0 0 18px;
+  color: color-mix(in srgb, var(--ink) 88%, transparent);
+}
+.place-body p:first-of-type::first-letter{
+  font-family: var(--serif);
+  font-size: 5.5em;
+  line-height: .85;
+  float: left;
+  padding: 6px 12px 0 0;
+  color: var(--accent);
+  font-weight: 500;
+}
+.place-photos{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 220px);
+  gap:16px;
+}
+.photo{
+  background: var(--block);
+  position:relative; overflow:hidden;
+  transition: transform var(--base), box-shadow var(--base);
+}
+.photo.b2{ background: var(--block-2); }
+.photo:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 24px 48px -16px color-mix(in srgb, var(--ink) 22%, transparent);
+}
+.photo .ph-label{
+  position:absolute; left:14px; bottom:12px;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 10px;
+  letter-spacing:.08em;
+  color: color-mix(in srgb, var(--ink) 50%, transparent);
+  text-transform: uppercase;
+}
+.photo::before{
+  /* diagonal stripe placeholder pattern */
+  content:""; position:absolute; inset:0;
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 22px,
+    color-mix(in srgb, var(--ink) 4%, transparent) 22px 23px
+  );
+  opacity:.7;
+}
+.photo.tall{ grid-row: span 2; }
+.photo img{
+  position:absolute; inset:0;
+  width:100%; height:100%;
+  object-fit:cover;
+  display:block;
+  z-index:1;
+  filter: saturate(1.02) contrast(1.02);
+}
+.photo.with-img::before{ display:none; }
+.photo.with-img .ph-label{
+  z-index:2;
+  color: rgba(238,240,242,0.85);
+  background: color-mix(in srgb, var(--ink) 55%, transparent);
+  padding: 4px 8px;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+@media (max-width:880px){
+  .place-grid{ grid-template-columns:1fr; gap:40px; }
+  .place-photos{ grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3,180px); gap:12px; }
+}
+
+/* =========================================================
+   DAY & NIGHT
+   ========================================================= */
+.dn{
+  display:grid; grid-template-columns: 1fr 1fr; gap:24px;
+  min-height: 640px;
+}
+.dn-panel{
+  padding: 64px 56px;
+  display:flex; flex-direction:column;
+  position:relative;
+  transition: opacity var(--base);
+  border: 0.5px solid color-mix(in srgb, var(--line) 50%, transparent);
+}
+.dn-day{ background: var(--block); color: var(--ink-day); }
+.dn-night{ background: var(--ink-day); color: var(--bg-day); }
+
+.dn:hover .dn-panel{ opacity:.55; }
+.dn:hover .dn-panel:hover{ opacity:1; }
+
+.dn-panel .tag{
+  font-size:11px; letter-spacing:.16em; text-transform:uppercase;
+  display:flex; align-items:center; gap:10px;
+  margin-bottom: 28px;
+  color: color-mix(in srgb, currentColor 65%, transparent);
+}
+.dn-panel .tag::before{
+  content:""; width:8px; height:8px; border-radius:50%;
+  background:var(--accent);
+}
+.dn-night .tag::before{ background: color-mix(in srgb, var(--accent) 100%, transparent); box-shadow: 0 0 12px var(--accent); }
+
+.dn-panel h3{
+  font-family:var(--serif); font-weight:500;
+  font-size: clamp(32px, 4vw, 56px);
+  line-height:1;
+  margin: 0 0 24px;
+  letter-spacing:-0.02em;
+}
+.dn-panel h3 .it{ font-style:italic; }
+.dn-panel .lede{
+  font-size: 15.5px; line-height:1.7;
+  margin: 0 0 36px;
+  max-width: 360px;
+  color: color-mix(in srgb, currentColor 78%, transparent);
+}
+.dn-menu{
+  list-style:none; padding:0; margin:0 0 36px;
+  border-top: 0.5px solid color-mix(in srgb, currentColor 22%, transparent);
+}
+.dn-menu li{
+  display:flex; align-items:baseline;
+  padding: 14px 0;
+  border-bottom: 0.5px solid color-mix(in srgb, currentColor 18%, transparent);
+  font-size: 15px;
+}
+.dn-menu li .name{ font-family: var(--serif); font-size:18px; }
+.dn-menu li .dots{
+  flex:1; margin: 0 14px;
+  border-bottom: 1px dotted color-mix(in srgb, currentColor 30%, transparent);
+  transform: translateY(-4px);
+}
+.dn-menu li .price{
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  font-size: 14px; letter-spacing:.04em;
+}
+.dn-cta{
+  margin-top:auto;
+  display:inline-flex; align-items:center; gap:12px;
+  padding: 14px 22px;
+  align-self:flex-start;
+  font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+  background: var(--accent); color: var(--accent-ink);
+  transition: transform var(--base);
+}
+.dn-cta:hover{ transform: translateY(-2px); }
+.dn-night .dn-cta{ background:var(--accent); color:var(--accent-ink); }
+
+@media (max-width:880px){
+  .dn{ grid-template-columns:1fr; min-height:0; }
+  .dn-panel{ padding: 40px 28px; }
+}
+
+/* =========================================================
+   SIGNATURES (horizontal scroll)
+   ========================================================= */
+.sig{
+  padding: var(--gap-section) 0 0;
+  position:relative;
+}
+.sig-pin{
+  position:relative;
+  height: 100vh;
+  overflow:hidden;
+}
+.sig-track{
+  display:flex; gap: 32px;
+  height: 100%;
+  align-items:center;
+  padding: 0 var(--pad-x) 0 var(--pad-x);
+  will-change: transform;
+}
+.sig-intro{
+  flex: 0 0 380px;
+  display:flex; flex-direction:column; justify-content:center;
+  height: 70vh;
+  padding-right: 32px;
+}
+.sig-intro .num{
+  font-family:var(--serif); font-style:italic; color:var(--accent);
+  font-size: 18px; margin-bottom:16px;
+}
+.sig-intro h2{
+  font-family:var(--serif); font-weight:500;
+  font-size: clamp(48px, 7vw, 96px);
+  line-height:.95; margin:0 0 24px;
+  letter-spacing:-0.02em;
+}
+.sig-intro h2 .it{ font-style:italic; }
+.sig-intro p{
+  font-size:15px; line-height:1.7;
+  color: color-mix(in srgb, var(--ink) 70%, transparent);
+  max-width: 320px;
+}
+
+.sig-card{
+  flex: 0 0 440px;
+  height: 70vh; max-height: 620px;
+  display:flex; flex-direction:column;
+  background: color-mix(in srgb, var(--bg) 60%, transparent);
+  border: 0.5px solid var(--line);
+  transition: border-color var(--base), background-color var(--base);
+}
+.sig-card:hover{ border-color: var(--accent); }
+.sig-card-img{
+  flex: 0 0 58%;
+  background: var(--block-2);
+  position:relative; overflow:hidden;
+}
+.sig-card-img::before{
+  content:""; position:absolute; inset:0;
+  background-image: repeating-linear-gradient(135deg, transparent 0 18px, color-mix(in srgb, var(--ink) 5%, transparent) 18px 19px);
+  z-index: 2;
+}
+.sig-card-img img{
+  position:absolute; inset:0;
+  width:100%; height:100%;
+  object-fit:cover;
+  display:block;
+  z-index:1;
+  filter: saturate(1.02) contrast(1.02);
+}
+.sig-card-img.with-img::before{ display:none; }
+.sig-card-img.with-img .idx,
+.sig-card-img.with-img .cat{
+  z-index:3;
+  color: rgba(238,240,242,0.92);
+  text-shadow: 0 1px 8px rgba(0,0,0,0.5);
+}
+.sig-card-img .idx{
+  position:absolute; top:20px; left:24px;
+  font-family:var(--serif); font-style:italic;
+  font-size:14px; color: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+.sig-card-img .cat{
+  position:absolute; top:20px; right:24px;
+  font-size:10px; letter-spacing:.14em; text-transform:uppercase;
+  color: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+.sig-card-body{
+  flex:1;
+  padding: 28px 32px 32px;
+  display:flex; flex-direction:column;
+  gap: 12px;
+}
+.sig-card-body h4{
+  font-family:var(--serif); font-weight:500;
+  font-size: 34px;
+  line-height: 1;
+  margin: 0;
+  letter-spacing:-0.01em;
+}
+.sig-card-body .desc{
+  font-size: 14.5px; line-height: 1.6;
+  color: color-mix(in srgb, var(--ink) 70%, transparent);
+  max-width: 320px;
+}
+.sig-card-body .row{
+  margin-top:auto;
+  display:flex; align-items:baseline; justify-content:space-between;
+  padding-top: 18px;
+  border-top: 0.5px solid color-mix(in srgb, var(--line) 90%, transparent);
+}
+.sig-card-body .ingredients{
+  font-size:11px; letter-spacing:.12em; text-transform:uppercase;
+  color: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+.sig-card-body .price{
+  font-variant-numeric: tabular-nums;
+  font-family:var(--serif);
+  font-size: 22px;
+  color: var(--accent);
+}
+
+.sig-progress{
+  position:absolute; bottom:32px; left:var(--pad-x); right:var(--pad-x);
+  height:1px;
+  background: color-mix(in srgb, var(--line) 50%, transparent);
+  z-index: 4;
+}
+.sig-progress .bar{
+  height:1px; background: var(--accent);
+  width: 0%;
+  transition: width 50ms linear;
+}
+.sig-counter{
+  position:absolute; bottom:48px; right:var(--pad-x);
+  font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+  color: color-mix(in srgb, var(--ink) 55%, transparent);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width:880px){
+  .sig-pin{ height:auto; }
+  .sig-track{ flex-direction:column; padding: 0 var(--pad-x); gap:24px; }
+  .sig-intro{ height:auto; flex:0 0 auto; padding-right:0; }
+  .sig-card{ flex:0 0 auto; width:100%; height:auto; }
+  .sig-card-img{ flex:0 0 280px; }
+  .sig-progress, .sig-counter{ display:none; }
+}
+
+/* =========================================================
+   ACCENT BAND (Oleander — exactly once)
+   ========================================================= */
+.accent-band{
+  background: var(--rose);
+  color: var(--bg-day);
+  padding: 80px var(--pad-x);
+  margin: var(--gap-section) 0 0;
+  overflow:hidden;
+  position:relative;
+}
+.accent-band-inner{
+  max-width: 980px;
+  margin:0 auto;
+  text-align:center;
+  position:relative;
+}
+.accent-band .quote-mark{
+  font-family:var(--serif); font-style:italic;
+  font-size: 80px;
+  line-height:1;
+  margin-bottom: -36px;
+  opacity:.5;
+}
+.accent-band blockquote{
+  margin:0;
+  font-family:var(--serif);
+  font-style:italic;
+  font-weight: 400;
+  font-size: clamp(28px, 3.6vw, 48px);
+  line-height: 1.15;
+  letter-spacing:-0.01em;
+}
+.accent-band .attr{
+  margin-top: 32px;
+  font-size: 11px; letter-spacing:.16em; text-transform:uppercase;
+  opacity:.7;
+  display:flex; align-items:center; justify-content:center; gap:14px;
+}
+.accent-band .attr::before, .accent-band .attr::after{
+  content:""; width:32px; height:1px; background: currentColor; opacity:.5;
+}
+
+/* =========================================================
+   FIND US
+   ========================================================= */
+.find-grid{
+  display:grid; grid-template-columns: 1.5fr 1fr;
+  gap: 32px;
+}
+.map{
+  position:relative;
+  background: var(--block-2);
+  min-height: 540px;
+  overflow:hidden;
+  cursor:pointer;
+}
+.map::before{
+  content:""; position:absolute; inset:0;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--line) 22%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--line) 22%, transparent) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.map::after{
+  /* faux roads */
+  content:""; position:absolute; inset:0;
+  background-image:
+    linear-gradient(115deg, transparent 38%, color-mix(in srgb, var(--bg) 70%, transparent) 38% 41%, transparent 41% 60%, color-mix(in srgb, var(--bg) 50%, transparent) 60% 62%, transparent 62%),
+    linear-gradient(20deg, transparent 48%, color-mix(in srgb, var(--bg) 60%, transparent) 48% 50%, transparent 50%);
+  opacity:.8;
+}
+.map .pin{
+  position:absolute;
+  top:48%; left:54%;
+  width: 18px; height: 18px;
+  border-radius:50%;
+  background: var(--accent);
+  transform: translate(-50%,-50%) scale(0);
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 30%, transparent);
+  z-index:2;
+}
+.map .pin.ready{ animation: pin-pulse 4s ease-in-out infinite; }
+@keyframes pin-pulse{
+  0%,100%{ box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 25%, transparent); }
+  50%{ box-shadow: 0 0 0 18px color-mix(in srgb, var(--accent) 5%, transparent); }
+}
+.map .map-label{
+  position:absolute;
+  top:48%; left:54%;
+  transform: translate(-50%, 28px);
+  font-family:var(--serif); font-style:italic;
+  font-size: 16px;
+  color: var(--ink-day);
+  white-space:nowrap;
+  z-index:2;
+}
+
+.find-detail{
+  background: var(--block);
+  padding: 56px 48px;
+}
+.find-detail h3{
+  font-family:var(--serif); font-weight:500;
+  font-size: clamp(32px, 4vw, 56px);
+  line-height: 1;
+  letter-spacing:-0.02em;
+  margin: 0 0 32px;
+}
+.find-detail h3 .it{ font-style:italic; }
+.find-rows{ list-style:none; padding:0; margin: 0 0 36px;}
+.find-rows li{
+  display:flex; align-items:baseline; gap:14px;
+  padding: 14px 0;
+  border-bottom: 0.5px solid color-mix(in srgb, var(--line) 70%, transparent);
+}
+.find-rows li::before{
+  content:""; width:6px; height:6px; border-radius:50%;
+  background:var(--accent);
+  align-self:center;
+  flex:0 0 auto;
+}
+.find-rows .label{
+  font-size:10px; letter-spacing:.14em; text-transform:uppercase;
+  opacity:.55; width: 84px; flex:0 0 84px;
+}
+.find-rows .value{
+  font-size: 15px; line-height:1.45; font-weight: 500;
+}
+.find-actions{ display:flex; gap:12px; flex-wrap:wrap; }
+.btn-fill, .btn-outline{
+  font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+  padding: 14px 22px;
+  display:inline-flex; align-items:center; gap:10px;
+  transition: transform var(--base), background-color var(--base), color var(--base);
+}
+.btn-fill{ background: var(--accent); color:var(--accent-ink); }
+.btn-outline{ background:transparent; color: var(--ink-day); border: 0.5px solid var(--ink-day); }
+.btn-fill:hover, .btn-outline:hover{ transform: translateY(-2px); }
+.btn-outline:hover{ background: var(--ink-day); color: var(--bg-day); }
+
+@media (max-width:880px){
+  .find-grid{ grid-template-columns:1fr; }
+  .map{ min-height: 360px; }
+  .find-detail{ padding: 40px 28px; }
+}
+
+/* =========================================================
+   STICKY HERO → ABOUT
+   The hero pins to top while the About section scrolls up
+   over it — one continuous "reveal stage" below the fold.
+   ========================================================= */
+.hero-sticky-wrap{
+  position: relative;
+}
+.hero-sticky-wrap .hero{
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  min-height: 100vh;
+  z-index: 1;
+}
+.hero-sticky-wrap .about{
+  position: relative;
+  z-index: 2;
+  background: var(--bg);            /* opaque cover for the pinned hero */
+  margin: 0;
+  padding-top: calc(var(--gap-section) + 24px);
+  box-shadow:
+    0 -1px 0 0 color-mix(in srgb, var(--line) 50%, transparent),
+    0 -32px 64px -32px color-mix(in srgb, var(--ink) 42%, transparent);
+}
+.hero-sticky-wrap .about::before{
+  content:"";
+  position:absolute;
+  top: 0; left: 50%;
+  width: 56px; height: 2px;
+  background: var(--accent);
+  transform: translateX(-50%);
+  opacity: .85;
+}
+@media (max-width: 880px){
+  .hero-sticky-wrap .hero{
+    position: relative;
+    height: auto;
+    min-height: 100vh;
+  }
+  .hero-sticky-wrap .about{
+    padding-top: var(--gap-section);
+    box-shadow: none;
+  }
+  .hero-sticky-wrap .about::before{ display:none; }
+}
+
+/* =========================================================
+   ABOUT — Why St. George
+   ========================================================= */
+.about-grid{
+  display:grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 80px;
+  align-items:start;
+}
+.about-text h2{
+  font-family:var(--serif);
+  font-weight:500;
+  font-size: clamp(36px, 5.5vw, 68px);
+  line-height: 1.02;
+  letter-spacing:-0.02em;
+  margin: 0 0 48px;
+  max-width: 520px;
+}
+.about-text h2 .it{ font-style:italic; }
+.about-blocks{
+  display:flex; flex-direction:column;
+  gap: 36px;
+  max-width: 480px;
+}
+.about-block{
+  position:relative;
+  padding-left: 22px;
+}
+.about-block::before{
+  content:""; position:absolute;
+  left:0; top:10px;
+  width: 6px; height:6px; border-radius:50%;
+  background: var(--accent);
+}
+.about-block h3{
+  font-family:var(--serif);
+  font-weight:500;
+  font-size: 26px;
+  line-height: 1.1;
+  margin: 0 0 10px;
+  letter-spacing:-0.01em;
+}
+.about-block p{
+  font-size: 15px;
+  line-height: 1.65;
+  margin: 0;
+  color: color-mix(in srgb, var(--ink) 75%, transparent);
+}
+.about-block strong{
+  color: var(--ink);
+  font-weight: 600;
+}
+.about-photos{
+  position:relative;
+  min-height: 640px;
+}
+.ab-photo{
+  position:absolute;
+  margin:0;
+  overflow:hidden;
+  background: var(--block);
+  border: 0.5px solid color-mix(in srgb, var(--line) 60%, transparent);
+  transition: transform var(--base), box-shadow var(--base);
+}
+.ab-photo img{
+  width:100%; height:100%;
+  object-fit:cover; display:block;
+  filter: saturate(1.02) contrast(1.02);
+}
+.ab-back{
+  top: 20px; left: 0;
+  width: 74%;
+  aspect-ratio: 4 / 3;
+}
+.ab-front{
+  bottom: 0; right: 0;
+  width: 56%;
+  aspect-ratio: 3 / 4;
+  box-shadow: 0 28px 56px -16px color-mix(in srgb, var(--ink) 38%, transparent);
+}
+.ab-photo:hover{ transform: translateY(-4px); }
+@media (max-width:880px){
+  .about-grid{ grid-template-columns:1fr; gap: 48px; }
+  .about-photos{ min-height: 460px; }
+  .ab-back{ width:78%; }
+  .ab-front{ width:62%; }
+}
+
+/* =========================================================
+   GALLERY — Editorial mosaic
+   ========================================================= */
+.gallery-h{
+  font-family:var(--serif);
+  font-weight:500;
+  font-size: clamp(36px, 5.5vw, 72px);
+  line-height: 1.0;
+  letter-spacing:-0.02em;
+  margin: 0 0 56px;
+  max-width: 760px;
+}
+.gallery-h .it{ font-style:italic; }
+.gallery{
+  display:grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: 260px 260px 320px;
+  gap: 14px;
+}
+.gallery .g{
+  margin:0;
+  overflow:hidden;
+  background: var(--block);
+  position:relative;
+  transition: transform var(--base);
+}
+.gallery .g img{
+  width:100%; height:100%;
+  object-fit:cover; display:block;
+  filter: saturate(1.02) contrast(1.02);
+  transition: transform 900ms cubic-bezier(.22,1,.36,1);
+}
+.gallery .g:hover img{ transform: scale(1.05); }
+.gallery .g::after{
+  content:""; position:absolute; inset:0;
+  background: linear-gradient(180deg, transparent 60%, color-mix(in srgb, var(--ink) 22%, transparent) 100%);
+  opacity:0; transition: opacity var(--base);
+  pointer-events:none;
+}
+.gallery .g:hover::after{ opacity:1; }
+.gallery .g1{ grid-column: 1 / 7;  grid-row: 1 / 3; }
+.gallery .g2{ grid-column: 7 / 10; grid-row: 1; }
+.gallery .g3{ grid-column: 10 / 13; grid-row: 1; }
+.gallery .g4{ grid-column: 7 / 13; grid-row: 2; }
+.gallery .g5{ grid-column: 1 / 5;  grid-row: 3; }
+.gallery .g6{ grid-column: 5 / 9;  grid-row: 3; }
+.gallery .g7{ grid-column: 9 / 13; grid-row: 3; }
+@media (max-width:880px){
+  .gallery{
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(4, 180px);
+    gap: 10px;
+  }
+  .gallery .g1{ grid-column: 1 / 3; grid-row: 1 / 3; }
+  .gallery .g2{ grid-column: 1; grid-row: 3; }
+  .gallery .g3{ grid-column: 2; grid-row: 3; }
+  .gallery .g4{ grid-column: 1 / 3; grid-row: 4; }
+  .gallery .g5, .gallery .g6, .gallery .g7{ display:none; }
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.footer{
+  background: var(--ink-day);
+  color: var(--bg-day);
+  margin-top: var(--gap-section);
+  padding: 96px var(--pad-x) 48px;
+}
+.footer-inner{
+  max-width: var(--maxw); margin: 0 auto;
+  display:grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+}
+.footer h5{
+  font-size: 10px; letter-spacing:.16em; text-transform:uppercase;
+  margin: 0 0 18px;
+  color: var(--accent);
+  font-weight: 500;
+}
+.footer ul{ list-style:none; padding:0; margin:0; }
+.footer li{
+  font-size: 13px; line-height: 1.9;
+  color: color-mix(in srgb, var(--bg-day) 60%, transparent);
+}
+.footer li a:hover{ color: var(--bg-day); }
+.footer .brand-col h3{
+  font-family:var(--serif); font-weight:500;
+  font-size: 28px; letter-spacing:-0.01em;
+  margin: 0 0 14px;
+}
+.footer .brand-col p{
+  font-size: 13px; line-height:1.7;
+  color: color-mix(in srgb, var(--bg-day) 55%, transparent);
+  max-width: 320px;
+}
+.footer-legal{
+  max-width: var(--maxw); margin: 64px auto 0;
+  padding-top: 32px;
+  border-top: 0.5px solid color-mix(in srgb, var(--bg-day) 18%, transparent);
+  display:flex; justify-content:space-between; align-items:center;
+  flex-wrap:wrap; gap: 16px;
+  font-size: 11px; letter-spacing:.14em; text-transform:uppercase;
+  color: color-mix(in srgb, var(--bg-day) 40%, transparent);
+}
+@media (max-width:880px){
+  .footer-inner{ grid-template-columns: 1fr 1fr; gap:32px; }
+  .footer{ padding: 64px 24px 32px; }
+}
+
+/* =========================================================
+   OPEN / CLOSED PILL
+   ========================================================= */
+.pill{
+  position:fixed; left:24px; bottom:24px; z-index:60;
+  display:flex; align-items:center; gap:10px;
+  padding: 10px 16px 10px 14px;
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 0.5px solid color-mix(in srgb, var(--line) 80%, transparent);
+  border-radius: 100px;
+  font-size: 11px; letter-spacing:.14em; text-transform:uppercase;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  transition: background-color var(--base), color var(--base), opacity var(--base);
+}
+.pill.is-closed{ opacity:.72; }
+.pill .dot{
+  width:8px; height:8px; border-radius:50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 50%, transparent);
+}
+.pill.is-open .dot{
+  animation: heart 4s ease-in-out infinite;
+}
+.pill.is-closed .dot{
+  background: color-mix(in srgb, var(--ink) 30%, transparent);
+  box-shadow:none;
+}
+@keyframes heart{
+  0%,100%{ box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent); }
+  50%{ box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 0%, transparent); }
+}
+
+/* =========================================================
+   NIGHT FLICKER OVERLAY
+   ========================================================= */
+.flicker{
+  position:fixed; inset:0; z-index:40;
+  pointer-events:none;
+  opacity: 0;
+  background:
+    radial-gradient(120% 100% at 50% 50%, transparent 50%, rgba(0,0,0,.18) 100%),
+    radial-gradient(60% 50% at 20% 30%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 70%);
+  transition: opacity 1200ms ease;
+}
+.is-night .flicker{
+  opacity: 1;
+  animation: breath 7s ease-in-out infinite;
+}
+@keyframes breath{
+  0%,100%{ filter: brightness(1); }
+  50%   { filter: brightness(1.06); }
+}
+@media (prefers-reduced-motion: reduce){
+  .is-night .flicker{ animation:none; }
+  .pill.is-open .dot{ animation:none; }
+  .map .pin.ready{ animation:none; }
+}
+
+/* =========================================================
+   CHARACTER REVEAL
+   ========================================================= */
+.char{
+  display:inline-block;
+  opacity: 0;
+  transform: translateY(14px);
+  will-change: transform, opacity;
+}
+.word{ display:inline-block; white-space:nowrap; }
+.char.is-in{
+  opacity: 1; transform: translateY(0);
+  transition: opacity 800ms cubic-bezier(.22,1,.36,1), transform 1000ms cubic-bezier(.22,1,.36,1);
+}
+
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+     NAV
+     ========================================================= -->
+<header class="nav" id="nav">
+  <div class="shell nav-inner">
+    <a href="#top" class="brand" aria-label="St. George Holy Spirits">
+      <span class="saint">St.</span>
+      <span>George</span>
+      <span class="dot"></span>
+      <span>Holy Spirits</span>
+    </a>
+
+    <nav class="nav-links" aria-label="primary">
+      <a href="#about" data-i18n="nav.about">Γιατί εμάς</a>
+      <a href="#place" data-i18n="nav.place">Ο τόπος</a>
+      <a href="#daynight" data-i18n="nav.daynight">Μέρα &amp; Νύχτα</a>
+      <a href="#signatures" data-i18n="nav.signatures">Σπεσιαλιτέ</a>
+      <a href="#gallery" data-i18n="nav.gallery">Γκαλερί</a>
+      <a href="#find" data-i18n="nav.find">Μας βρίσκετε</a>
+    </nav>
+
+    <div class="nav-right">
+      <div class="scrubber" title="Κύλισε την ώρα">
+        <span class="label" id="scrubLabel">14:30</span>
+        <div class="scrubber-track" id="scrub" role="slider" aria-label="Time of day" aria-valuemin="0" aria-valuemax="1140" aria-valuenow="0" tabindex="0">
+          <div class="scrubber-rail"></div>
+          <div class="scrubber-knob" id="scrubKnob" style="left:50%"></div>
+        </div>
+      </div>
+      <div class="lang" role="group" aria-label="language">
+        <button id="lang-el" class="is-on" aria-pressed="true">EL</button>
+        <span class="sep">/</span>
+        <button id="lang-en" aria-pressed="false">EN</button>
+      </div>
+      <a href="tel:+302651023687" class="nav-cta" data-i18n="nav.cta">Κάλεσε</a>
+    </div>
+  </div>
+</header>
+
+<a id="top"></a>
+
+<div class="hero-sticky-wrap">
+
+<!-- =========================================================
+     HERO
+     ========================================================= -->
+<section class="hero" id="hero">
+  <div class="hero-media">
+    <div class="hero-video-wrap" aria-hidden="true">
+      <video
+        id="heroVideo"
+        class="hero-video"
+        src="images/hero-stgeorge.mp4"
+        poster="images/real-exterior-night.png"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+      ></video>
+    </div>
+    <div class="hero-photo-stack" aria-hidden="true">
+      <div class="hero-layer hero-layer--day">
+        <picture>
+          <img src="images/real-coffees.png" alt="" width="817" height="1024" fetchpriority="high" decoding="async" />
+        </picture>
+      </div>
+      <div class="hero-layer hero-layer--night">
+        <picture>
+          <img src="images/real-exterior-night.png" alt="" width="1024" height="453" decoding="async" />
+        </picture>
+      </div>
+    </div>
+    <div class="hero-scrim"></div>
+    <div class="hero-grain" aria-hidden="true"></div>
+  </div>
+  <div class="shell hero-inner">
+
+    <div class="hero-meta">
+      <span class="row"><span class="accent">◆</span>&nbsp; <span data-i18n="hero.metaPlace">Πυρσινέλα 20</span></span>
+      <span class="row" data-i18n="hero.metaCity">Ιωάννινα 453 32</span>
+      <span class="row tabular">39.6675° N · 20.8538° E</span>
+    </div>
+
+    <div class="hero-headline-block">
+      <div class="hero-eyebrow">
+        <span data-i18n="hero.eyebrow">Καφές · Κοκτέιλ · Κρασί · από το 2017</span>
+      </div>
+      <h1 class="hero-headline" data-i18n="hero.h" data-reveal>Καφές την αυγή.<br/><span class="it">Negroni</span> μετά&nbsp;τη&nbsp;δύση.</h1>
+      <p class="hero-sub" data-i18n="hero.sub">Πυρσινέλα 20, Ιωάννινα · Από τις 7:30 π.μ.</p>
+      <a href="#daynight" class="hero-cta" data-i18n="hero.cta">
+        <span>Δες τον κατάλογο</span>
+        <span class="arrow"></span>
+      </a>
+      <div class="hero-bottom-meta">
+        <span class="row" data-i18n="hero.scrollHint">Σύρε για ώρα · Κύλισε για να σερβιριστείς</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================================================
+     ABOUT — Why St. George
+     ========================================================= -->
+<section class="s about" id="about">
+  <div class="shell">
+    <div class="s-head">
+      <span class="s-num">01</span>
+      <span class="s-eyebrow" data-i18n="about.eyebrow">Γιατί St. George · Why us</span>
+      <span class="s-rule"></span>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <h2 data-i18n="about.h" data-reveal>Γιατί το <span class="it">St. George</span> είναι το ραντεβού σας στα Ιωάννινα.</h2>
+        <div class="about-blocks">
+          <div class="about-block">
+            <h3 data-i18n="about.b1.h">Αισθητική</h3>
+            <p data-i18n="about.b1.p">Το <strong>St. George</strong> είναι περισσότερο από ένα μπαρ — ένα ταξίδι σε άλλη εποχή. Κάθε λεπτομέρεια είναι διαλεγμένη με προσοχή για να ενισχύσει την εμπειρία σου.</p>
+          </div>
+          <div class="about-block">
+            <h3 data-i18n="about.b2.h">Αγαπάμε αυτό που κάνουμε</h3>
+            <p data-i18n="about.b2.p">Για μας η φιλοξενία δεν είναι δουλειά — είναι πάθος. Φαίνεται σε κάθε κοκτέιλ που σερβίρουμε και σε κάθε καλημέρα.</p>
+          </div>
+          <div class="about-block">
+            <h3 data-i18n="about.b3.h">Εστιάζουμε στην εμπειρία</h3>
+            <p data-i18n="about.b3.p">Δίνουμε σημασία στο πώς σε κάνει να νιώθεις το σέρβις. Μια θετική, ξεχωριστή εμπειρία όπου είσαι μέρος του τόπου.</p>
+          </div>
+          <div class="about-block">
+            <h3 data-i18n="about.b4.h">Πρώτα η φιλοξενία</h3>
+            <p data-i18n="about.b4.p">Η ομάδα μας αφιερώνεται σε προσωπικό, προσεκτικό σέρβις — ώστε η ώρα σου εδώ να είναι κάτι παραπάνω από συνηθισμένη.</p>
+          </div>
+        </div>
+      </div>
+      <div class="about-photos">
+        <figure class="ab-photo ab-back">
+          <img src="images/real-martinis.png" alt="Crystal martinis on the table at St. George" loading="lazy" />
+        </figure>
+        <figure class="ab-photo ab-front">
+          <img src="images/real-coffees.png" alt="Two cappuccinos served on red saucers outdoors" loading="lazy" />
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /hero-sticky-wrap -->
+
+<!-- =========================================================
+     QUICK INFO STRIP
+     ========================================================= -->
+<div class="shell">
+  <div class="quick" id="quick">
+    <div class="quick-grid">
+      <div class="quick-cell">
+        <div>
+          <div class="label" data-i18n="quick.hours.l">Ώρες</div>
+          <div class="value tabular" data-i18n="quick.hours.v">07:30 — 02:00</div>
+        </div>
+      </div>
+      <div class="quick-cell">
+        <div>
+          <div class="label" data-i18n="quick.addr.l">Διεύθυνση</div>
+          <div class="value" data-i18n="quick.addr.v">Πυρσινέλα 20, Ιωάννινα</div>
+        </div>
+      </div>
+      <div class="quick-cell">
+        <div>
+          <div class="label" data-i18n="quick.phone.l">Τηλέφωνο</div>
+          <div class="value tabular" data-i18n="quick.phone.v">2651 023687</div>
+        </div>
+      </div>
+      <div class="quick-cell">
+        <div>
+          <div class="label" data-i18n="quick.dog.l">Πετ φρέντλι</div>
+          <div class="value" data-i18n="quick.dog.v">Σκύλοι ευπρόσδεκτοι</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================================
+     THE PLACE
+     ========================================================= -->
+<section class="s" id="place">
+  <div class="shell">
+    <div class="s-head">
+      <span class="s-num">02</span>
+      <span class="s-eyebrow" data-i18n="place.eyebrow">Ο τόπος · Pyrsinela 20</span>
+      <span class="s-rule"></span>
+    </div>
+    <div class="place-grid">
+      <div class="place-text">
+        <h2 data-i18n="place.h" data-reveal>Μια γωνιά <span class="it">από φως</span> και αμπέλι.</h2>
+        <div class="place-body">
+          <p data-i18n="place.p1">Λίγο πιο πέρα από τη φασαρία της πλατείας — ένα κατώφλι, μια τέντα, και ένας πάγκος που μυρίζει καφέ μέχρι το μεσημέρι και πορτοκάλι Negroni μέχρι αργά. Καθόμαστε από τις 7:30 το πρωί.</p>
+          <p data-i18n="place.p2">Σερβίρουμε ελληνικό καφέ, brunch, και βραδιάτικα τη συλλογή μας από κρασιά της Ηπείρου — και κάθε κλασικό κοκτέιλ έτσι ακριβώς όπως γράφτηκε.</p>
+          <p data-i18n="place.p3"><a class="ink-link" href="#daynight">Δες πώς αλλάζει το μενού</a> καθώς γέρνει το φως.</p>
+        </div>
+      </div>
+      <div class="place-photos">
+        <div class="photo b2 tall with-img">
+          <img src="images/real-exterior-night.png" alt="St. George exterior lit at night on the corner" loading="lazy" />
+          <span class="ph-label">// exterior · night</span>
+        </div>
+        <div class="photo with-img">
+          <img src="images/real-coffees.png" alt="Daytime cappuccinos and crystal glasses on the terrace" loading="lazy" />
+          <span class="ph-label">// daytime · coffee</span>
+        </div>
+        <div class="photo b2 with-img">
+          <img src="images/real-neon-bar.png" alt="Neon-lit back bar and bottle shelves at night" loading="lazy" />
+          <span class="ph-label">// neon · backbar</span>
+        </div>
+        <div class="photo with-img">
+          <img src="images/real-patio-spritz.png" alt="Spritz and small bites on the patio in the evening" loading="lazy" />
+          <span class="ph-label">// patio · aperitivo</span>
+        </div>
+        <div class="photo b2 with-img">
+          <img src="images/real-martinis.png" alt="Martinis with olives and shared bites on a tray" loading="lazy" />
+          <span class="ph-label">// martini · table</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     DAY & NIGHT
+     ========================================================= -->
+<section class="s" id="daynight">
+  <div class="shell">
+    <div class="s-head">
+      <span class="s-num">03</span>
+      <span class="s-eyebrow" data-i18n="dn.eyebrow">Μέρα & Νύχτα · Δύο μενού, ένα τραπέζι</span>
+      <span class="s-rule"></span>
+    </div>
+    <div class="dn">
+      <div class="dn-panel dn-day">
+        <div class="tag" data-i18n="dn.day.tag">07:30 — 17:00 · Day</div>
+        <h3 data-i18n="dn.day.h" data-reveal><span class="it">Καφές</span><br/>& Πρωινό</h3>
+        <p class="lede" data-i18n="dn.day.lede">Ελληνικός στο μπρίκι, espresso με αλεσμένο της ημέρας, και ένα brunch που σερβίρεται χωρίς βιασύνη.</p>
+        <ul class="dn-menu">
+          <li><span class="name" data-i18n="dn.day.m1">Ελληνικός Καφές</span><span class="dots"></span><span class="price tabular">€ 2,20</span></li>
+          <li><span class="name" data-i18n="dn.day.m2">Espresso Doppio</span><span class="dots"></span><span class="price tabular">€ 2,80</span></li>
+          <li><span class="name" data-i18n="dn.day.m3">Ζεστή Σοκολάτα</span><span class="dots"></span><span class="price tabular">€ 4,50</span></li>
+          <li><span class="name" data-i18n="dn.day.m4">Brunch της ημέρας</span><span class="dots"></span><span class="price tabular">€ 9,00</span></li>
+        </ul>
+        <a href="#" class="dn-cta" data-i18n="dn.day.cta">Κατάλογος ημέρας</a>
+      </div>
+
+      <div class="dn-panel dn-night">
+        <div class="tag" data-i18n="dn.night.tag">17:00 — 02:00 · Night</div>
+        <h3 data-i18n="dn.night.h" data-reveal><span class="it">Negroni</span><br/>& Wine</h3>
+        <p class="lede" data-i18n="dn.night.lede">Κλασικά κοκτέιλ φτιαγμένα όπως γράφτηκαν. Μια λίστα κρασιών της Ηπείρου που αξίζει δεύτερο ποτήρι.</p>
+        <ul class="dn-menu">
+          <li><span class="name" data-i18n="dn.night.m1">Negroni</span><span class="dots"></span><span class="price tabular">€ 9,00</span></li>
+          <li><span class="name" data-i18n="dn.night.m2">Aperol Spritz</span><span class="dots"></span><span class="price tabular">€ 8,00</span></li>
+          <li><span class="name" data-i18n="dn.night.m3">Dry Martini</span><span class="dots"></span><span class="price tabular">€ 10,00</span></li>
+          <li><span class="name" data-i18n="dn.night.m4">Κρασί ποτήρι</span><span class="dots"></span><span class="price tabular">€ 6,00</span></li>
+        </ul>
+        <a href="#" class="dn-cta" data-i18n="dn.night.cta">Κατάλογος νύχτας</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     SIGNATURES
+     ========================================================= -->
+<section class="sig" id="signatures">
+  <div class="shell">
+    <div class="s-head">
+      <span class="s-num">04</span>
+      <span class="s-eyebrow" data-i18n="sig.eyebrow">Σπεσιαλιτέ · Six pours we put our name on</span>
+      <span class="s-rule"></span>
+    </div>
+  </div>
+
+  <div class="sig-pin" id="sigPin">
+    <div class="sig-track" id="sigTrack">
+
+      <div class="sig-intro">
+        <div class="num">— 06 σερβιρίσματα</div>
+        <h2 data-i18n="sig.h" data-reveal>Έξι ποτά<br/><span class="it">με υπογραφή.</span></h2>
+        <p data-i18n="sig.p">Από την πρώτη γουλιά πρωινού καφέ μέχρι το Negroni που κρατά τη βραδιά ορθή. Κύλισε δεξιά.</p>
+      </div>
+
+      <article class="sig-card">
+        <div class="sig-card-img with-img">
+          <img src="images/sig-greek-coffee.jpg" alt="Ελληνικός: briki and cup on the bar, warm café light" loading="lazy" />
+          <span class="idx">01</span><span class="cat" data-i18n="sig.cat.coffee">Coffee</span>
+        </div>
+        <div class="sig-card-body">
+          <h4 data-i18n="sig.1.n">Ελληνικός Βαρύς</h4>
+          <div class="desc" data-i18n="sig.1.d">Μπρίκι, χαλκός, υπομονή. Σερβίρεται με νερό και ένα μικρό γλυκό.</div>
+          <div class="row"><span class="ingredients" data-i18n="sig.1.i">Φρεσκοαλεσμένος · Χωρίς ζάχαρη</span><span class="price tabular">€ 2,20</span></div>
+        </div>
+      </article>
+
+      <article class="sig-card">
+        <div class="sig-card-img with-img">
+          <img src="images/sig-lemon-thyme.jpg" alt="Λεμόνι &amp; Θυμάρι: citrus and herbs beside a steaming cup at the counter" loading="lazy" />
+          <span class="idx">02</span><span class="cat" data-i18n="sig.cat.brunch">Brunch</span>
+        </div>
+        <div class="sig-card-body">
+          <h4 data-i18n="sig.2.n">Λεμόνι &amp; Θυμάρι</h4>
+          <div class="desc" data-i18n="sig.2.d">Ζεστό τσάι λεμονιού με μέλι Ιωαννίνων και ένα κλωνί θυμάρι. Πρωινής λειτουργίας.</div>
+          <div class="row"><span class="ingredients" data-i18n="sig.2.i">Λεμόνι · Μέλι · Θυμάρι</span><span class="price tabular">€ 4,50</span></div>
+        </div>
+      </article>
+
+      <article class="sig-card">
+        <div class="sig-card-img with-img">
+          <img src="images/sig-hot-chocolate.jpg" alt="Ζεστή Σοκολάτα: dark cocoa drink in a mug on the espresso bar" loading="lazy" />
+          <span class="idx">03</span><span class="cat" data-i18n="sig.cat.chocolate">Cup</span>
+        </div>
+        <div class="sig-card-body">
+          <h4 data-i18n="sig.3.n">Ζεστή Σοκολάτα</h4>
+          <div class="desc" data-i18n="sig.3.d">Σκούρα 70%, λίγο αλάτι, λίγο σπασμένο πιπέρι. Πιο σοβαρή απ' όσο ακούγεται.</div>
+          <div class="row"><span class="ingredients" data-i18n="sig.3.i">Σκούρα 70% · Αλάτι · Πιπέρι</span><span class="price tabular">€ 4,50</span></div>
+        </div>
+      </article>
+
+      <article class="sig-card">
+        <div class="sig-card-img with-img">
+          <img src="images/sig-negroni.jpg" alt="Negroni: drink on the bar, warm lights behind the pass" loading="lazy" />
+          <span class="idx">04</span><span class="cat" data-i18n="sig.cat.cocktail">Cocktail</span>
+        </div>
+        <div class="sig-card-body">
+          <h4 data-i18n="sig.4.n">Negroni της σπιτής</h4>
+          <div class="desc" data-i18n="sig.4.d">Ίσα μέρη, γυάλινο. Με φλούδα πορτοκαλιού καμένη πάνω από κρύσταλλο.</div>
+          <div class="row"><span class="ingredients" data-i18n="sig.4.i">Gin · Vermouth · Campari</span><span class="price tabular">€ 9,00</span></div>
+        </div>
+      </article>
+
+      <article class="sig-card">
+        <div class="sig-card-img with-img">
+          <img src="images/spritz-patio.jpg" alt="Aperol Spritz: barista hands finishing drinks at the café rail" loading="lazy" />
+          <span class="idx">05</span><span class="cat" data-i18n="sig.cat.aperitif">Aperitif</span>
+        </div>
+        <div class="sig-card-body">
+          <h4 data-i18n="sig.5.n">Aperol Spritz</h4>
+          <div class="desc" data-i18n="sig.5.d">Prosecco, Aperol, σόδα, μια φέτα πορτοκάλι. Για όταν γέρνει ο ήλιος.</div>
+          <div class="row"><span class="ingredients" data-i18n="sig.5.i">Aperol · Prosecco · Σόδα</span><span class="price tabular">€ 8,00</span></div>
+        </div>
+      </article>
+
+      <article class="sig-card">
+        <div class="sig-card-img with-img">
+          <img src="images/wine-bokeh.jpg" alt="Debina Ζίτσας: warm cup on the bar, soft café bokeh" loading="lazy" />
+          <span class="idx">06</span><span class="cat" data-i18n="sig.cat.wine">Wine</span>
+        </div>
+        <div class="sig-card-body">
+          <h4 data-i18n="sig.6.n">Debina Ζίτσας</h4>
+          <div class="desc" data-i18n="sig.6.d">Λευκό της Ηπείρου με αρώματα από λεμονανθό και πέτρα. Παγωμένο, ποτήρι ψηλό.</div>
+          <div class="row"><span class="ingredients" data-i18n="sig.6.i">Debina · Ζίτσα ΠΟΠ</span><span class="price tabular">€ 6,00</span></div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="sig-counter" id="sigCounter">01 / 06</div>
+    <div class="sig-progress"><div class="bar" id="sigBar"></div></div>
+  </div>
+</section>
+
+<!-- =========================================================
+     ACCENT BAND (Oleander)
+     ========================================================= -->
+<section class="accent-band" aria-label="quote">
+  <div class="accent-band-inner">
+    <div class="quote-mark">"</div>
+    <blockquote data-i18n="accent.q" data-reveal>Πες το λειτουργία. Πες το πρώτο ποτό. Είναι και τα δύο.</blockquote>
+    <div class="attr" data-i18n="accent.a">St. George · Holy Spirits</div>
+  </div>
+</section>
+
+<!-- =========================================================
+     GALLERY — editorial mosaic
+     ========================================================= -->
+<section class="s gallery-s" id="gallery">
+  <div class="shell">
+    <div class="s-head">
+      <span class="s-num">05</span>
+      <span class="s-eyebrow" data-i18n="gallery.eyebrow">Γκαλερί · Inside the room</span>
+      <span class="s-rule"></span>
+    </div>
+    <h2 class="gallery-h" data-i18n="gallery.h" data-reveal>Μια <span class="it">ματιά</span> μέσα στο St. George.</h2>
+    <div class="gallery">
+      <figure class="g g1"><img src="images/real-exterior-night.png" alt="St. George exterior glowing on a busy evening street" loading="lazy" /></figure>
+      <figure class="g g2"><img src="images/real-coffees.png" alt="Twin cappuccinos with latte art in bright daylight" loading="lazy" /></figure>
+      <figure class="g g3"><img src="images/real-neon-bar.png" alt="Interior bar scene with purple neon and mirrored light" loading="lazy" /></figure>
+      <figure class="g g4"><img src="images/real-patio-spritz.png" alt="Aperol spritz and bites on the terrace at night" loading="lazy" /></figure>
+      <figure class="g g5"><img src="images/real-martinis.png" alt="Two classic martinis with olive garnishes at the table" loading="lazy" /></figure>
+      <figure class="g g6"><img src="images/real-coffees.png" alt="Coffee service detail in the daytime sun" loading="lazy" /></figure>
+      <figure class="g g7"><img src="images/real-neon-bar.png" alt="Backbar bottles and glassware under lounge lighting" loading="lazy" /></figure>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     FIND US
+     ========================================================= -->
+<section class="s" id="find">
+  <div class="shell">
+    <div class="s-head">
+      <span class="s-num">06</span>
+      <span class="s-eyebrow" data-i18n="find.eyebrow">Μας βρίσκετε · Πυρσινέλα 20</span>
+      <span class="s-rule"></span>
+    </div>
+    <div class="find-grid">
+      <a href="https://maps.google.com/?q=Pyrsinela+20+Ioannina" target="_blank" rel="noopener" class="map" id="map" aria-label="Open in Google Maps">
+        <div class="pin" id="mapPin"></div>
+        <div class="map-label">Πυρσινέλα 20</div>
+      </a>
+      <div class="find-detail">
+        <h3 data-i18n="find.h" data-reveal>Έλα να <span class="it">πιεις</span> ένα.</h3>
+        <ul class="find-rows">
+          <li><span class="label" data-i18n="find.r1.l">Διεύθ.</span><span class="value" data-i18n="find.r1.v">Πυρσινέλα 20, Ιωάννινα 453 32</span></li>
+          <li><span class="label" data-i18n="find.r2.l">Τηλ.</span><span class="value tabular" data-i18n="find.r2.v">2651 023687</span></li>
+          <li><span class="label" data-i18n="find.r3.l">Ώρες</span><span class="value tabular" data-i18n="find.r3.v">Καθημερινά 07:30 — 02:00</span></li>
+          <li><span class="label" data-i18n="find.r4.l">Στάση</span><span class="value" data-i18n="find.r4.v">5 λεπτά από Κεντρική Πλατεία</span></li>
+          <li><span class="label" data-i18n="find.r5.l">Social</span><span class="value"><a class="ink-link" href="#">Facebook</a></span></li>
+        </ul>
+        <div class="find-actions">
+          <a class="btn-fill" href="https://maps.google.com/?q=Pyrsinela+20+Ioannina" target="_blank" rel="noopener" data-i18n="find.cta.dir">Οδηγίες ↗</a>
+          <a class="btn-outline" href="tel:+302651023687" data-i18n="find.cta.call">Κάλεσε μας</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     FOOTER
+     ========================================================= -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="brand-col">
+      <h3>St. George <em>Holy Spirits</em></h3>
+      <p data-i18n="footer.tag">Καφές την αυγή. Negroni μετά τη δύση. Πυρσινέλα 20, Ιωάννινα — από τις 7:30 το πρωί.</p>
+    </div>
+    <div>
+      <h5 data-i18n="footer.c1.h">Επισκεφθείτε</h5>
+      <ul>
+        <li data-i18n="footer.c1.l1">Πυρσινέλα 20</li>
+        <li data-i18n="footer.c1.l2">Ιωάννινα 453 32</li>
+        <li class="tabular">39.6675 N · 20.8538 E</li>
+      </ul>
+    </div>
+    <div>
+      <h5 data-i18n="footer.c2.h">Ώρες</h5>
+      <ul>
+        <li data-i18n="footer.c2.l1" class="tabular">Δευ — Παρ · 07:30 — 02:00</li>
+        <li data-i18n="footer.c2.l2" class="tabular">Σαβ — Κυρ · 09:00 — 02:00</li>
+        <li data-i18n="footer.c2.l3">Πετ φρέντλι</li>
+      </ul>
+    </div>
+    <div>
+      <h5 data-i18n="footer.c3.h">Επαφή</h5>
+      <ul>
+        <li class="tabular"><a class="ink-link" href="tel:+302651023687">2651 023687</a></li>
+        <li><a class="ink-link" href="#">Facebook</a></li>
+        <li><a class="ink-link" href="mailto:hello@stgeorgeholyspirits.gr">hello@stgeorgeholyspirits.gr</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-legal">
+    <span>© 2026 St. George Holy Spirits</span>
+    <span data-i18n="footer.legal">Σχεδιάστηκε στα Ιωάννινα · Designed in Ioannina</span>
+  </div>
+</footer>
+
+<!-- =========================================================
+     OPEN / CLOSED PILL
+     ========================================================= -->
+<div class="pill is-open" id="pill" role="status" aria-live="polite">
+  <span class="dot"></span>
+  <span class="pill-text" id="pillText">Open · until 02:00</span>
+</div>
+
+<!-- =========================================================
+     NIGHT FLICKER
+     ========================================================= -->
+<div class="flicker" aria-hidden="true"></div>
+
+<!-- =========================================================
+     SCRIPTS
+     ========================================================= -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<script>
+/* =========================================================
+   COPY DICTIONARY
+   ========================================================= */
+const copy = {
+  el: {
+    "nav.about":"Γιατί εμάς","nav.place":"Ο τόπος","nav.daynight":"Μέρα & Νύχτα","nav.signatures":"Σπεσιαλιτέ","nav.gallery":"Γκαλερί","nav.find":"Μας βρίσκετε","nav.cta":"Κάλεσε",
+    "hero.eyebrow":"Καφές · Κοκτέιλ · Κρασί · από το 2017",
+    "hero.h":'Καφές την αυγή.<br/><span class="it">Negroni</span> μετά&nbsp;τη&nbsp;δύση.',
+    "hero.sub":"Πυρσινέλα 20, Ιωάννινα · Από τις 7:30 π.μ.",
+    "hero.cta":'<span>Δες τον κατάλογο</span><span class="arrow"></span>',
+    "hero.metaPlace":"Πυρσινέλα 20","hero.metaCity":"Ιωάννινα 453 32",
+    "hero.scrollHint":"Σύρε για ώρα · Κύλισε για να σερβιριστείς",
+    "quick.hours.l":"Ώρες","quick.hours.v":"07:30 — 02:00",
+    "quick.addr.l":"Διεύθυνση","quick.addr.v":"Πυρσινέλα 20, Ιωάννινα",
+    "quick.phone.l":"Τηλέφωνο","quick.phone.v":"2651 023687",
+    "quick.dog.l":"Πετ φρέντλι","quick.dog.v":"Σκύλοι ευπρόσδεκτοι",
+    "place.eyebrow":"Ο τόπος · Pyrsinela 20",
+    "place.h":'Μια γωνιά <span class="it">από φως</span> και αμπέλι.',
+    "place.p1":"Λίγο πιο πέρα από τη φασαρία της πλατείας — ένα κατώφλι, μια τέντα, και ένας πάγκος που μυρίζει καφέ μέχρι το μεσημέρι και πορτοκάλι Negroni μέχρι αργά. Καθόμαστε από τις 7:30 το πρωί.",
+    "place.p2":"Σερβίρουμε ελληνικό καφέ, brunch, και βραδιάτικα τη συλλογή μας από κρασιά της Ηπείρου — και κάθε κλασικό κοκτέιλ έτσι ακριβώς όπως γράφτηκε.",
+    "place.p3":'<a class="ink-link" href="#daynight">Δες πώς αλλάζει το μενού</a> καθώς γέρνει το φως.',
+    "dn.eyebrow":"Μέρα & Νύχτα · Δύο μενού, ένα τραπέζι",
+    "dn.day.tag":"07:30 — 17:00 · Day",
+    "dn.day.h":'<span class="it">Καφές</span><br/>& Πρωινό',
+    "dn.day.lede":"Ελληνικός στο μπρίκι, espresso με αλεσμένο της ημέρας, και ένα brunch που σερβίρεται χωρίς βιασύνη.",
+    "dn.day.m1":"Ελληνικός Καφές","dn.day.m2":"Espresso Doppio","dn.day.m3":"Ζεστή Σοκολάτα","dn.day.m4":"Brunch της ημέρας","dn.day.cta":"Κατάλογος ημέρας",
+    "dn.night.tag":"17:00 — 02:00 · Night",
+    "dn.night.h":'<span class="it">Negroni</span><br/>& Κρασί',
+    "dn.night.lede":"Κλασικά κοκτέιλ φτιαγμένα όπως γράφτηκαν. Μια λίστα κρασιών της Ηπείρου που αξίζει δεύτερο ποτήρι.",
+    "dn.night.m1":"Negroni","dn.night.m2":"Aperol Spritz","dn.night.m3":"Dry Martini","dn.night.m4":"Κρασί ποτήρι","dn.night.cta":"Κατάλογος νύχτας",
+    "sig.eyebrow":"Σπεσιαλιτέ · Έξι σερβιρίσματα με υπογραφή",
+    "sig.h":'Έξι ποτά<br/><span class="it">με υπογραφή.</span>',
+    "sig.p":"Από την πρώτη γουλιά πρωινού καφέ μέχρι το Negroni που κρατά τη βραδιά ορθή. Κύλισε δεξιά.",
+    "sig.cat.coffee":"Coffee","sig.cat.brunch":"Brunch","sig.cat.chocolate":"Cup","sig.cat.cocktail":"Cocktail","sig.cat.aperitif":"Aperitif","sig.cat.wine":"Wine",
+    "sig.1.n":"Ελληνικός Βαρύς","sig.1.d":"Μπρίκι, χαλκός, υπομονή. Σερβίρεται με νερό και ένα μικρό γλυκό.","sig.1.i":"Φρεσκοαλεσμένος · Χωρίς ζάχαρη",
+    "sig.2.n":"Λεμόνι & Θυμάρι","sig.2.d":"Ζεστό τσάι λεμονιού με μέλι Ιωαννίνων και ένα κλωνί θυμάρι. Πρωινής λειτουργίας.","sig.2.i":"Λεμόνι · Μέλι · Θυμάρι",
+    "sig.3.n":"Ζεστή Σοκολάτα","sig.3.d":"Σκούρα 70%, λίγο αλάτι, λίγο σπασμένο πιπέρι. Πιο σοβαρή απ' όσο ακούγεται.","sig.3.i":"Σκούρα 70% · Αλάτι · Πιπέρι",
+    "sig.4.n":"Negroni της σπιτής","sig.4.d":"Ίσα μέρη, γυάλινο. Με φλούδα πορτοκαλιού καμένη πάνω από κρύσταλλο.","sig.4.i":"Gin · Vermouth · Campari",
+    "sig.5.n":"Aperol Spritz","sig.5.d":"Prosecco, Aperol, σόδα, μια φέτα πορτοκάλι. Για όταν γέρνει ο ήλιος.","sig.5.i":"Aperol · Prosecco · Σόδα",
+    "sig.6.n":"Debina Ζίτσας","sig.6.d":"Λευκό της Ηπείρου με αρώματα από λεμονανθό και πέτρα. Παγωμένο, ποτήρι ψηλό.","sig.6.i":"Debina · Ζίτσα ΠΟΠ",
+    "accent.q":"Πες το λειτουργία. Πες το πρώτο ποτό. Είναι και τα δύο.","accent.a":"St. George · Holy Spirits",
+    "about.eyebrow":"Γιατί St. George · Why us",
+    "about.h":'Γιατί το <span class="it">St. George</span> είναι το ραντεβού σας στα Ιωάννινα.',
+    "about.b1.h":"Αισθητική",
+    "about.b1.p":'Το <strong>St. George</strong> είναι περισσότερο από ένα μπαρ — ένα ταξίδι σε άλλη εποχή. Κάθε λεπτομέρεια είναι διαλεγμένη με προσοχή για να ενισχύσει την εμπειρία σου.',
+    "about.b2.h":"Αγαπάμε αυτό που κάνουμε",
+    "about.b2.p":"Για μας η φιλοξενία δεν είναι δουλειά — είναι πάθος. Φαίνεται σε κάθε κοκτέιλ που σερβίρουμε και σε κάθε καλημέρα.",
+    "about.b3.h":"Εστιάζουμε στην εμπειρία",
+    "about.b3.p":"Δίνουμε σημασία στο πώς σε κάνει να νιώθεις το σέρβις. Μια θετική, ξεχωριστή εμπειρία όπου είσαι μέρος του τόπου.",
+    "about.b4.h":"Πρώτα η φιλοξενία",
+    "about.b4.p":"Η ομάδα μας αφιερώνεται σε προσωπικό, προσεκτικό σέρβις — ώστε η ώρα σου εδώ να είναι κάτι παραπάνω από συνηθισμένη.",
+    "gallery.eyebrow":"Γκαλερί · Inside the room",
+    "gallery.h":'Μια <span class="it">ματιά</span> μέσα στο St. George.',
+    "find.eyebrow":"Μας βρίσκετε · Πυρσινέλα 20",
+    "find.h":'Έλα να <span class="it">πιεις</span> ένα.',
+    "find.r1.l":"Διεύθ.","find.r1.v":"Πυρσινέλα 20, Ιωάννινα 453 32",
+    "find.r2.l":"Τηλ.","find.r2.v":"2651 023687",
+    "find.r3.l":"Ώρες","find.r3.v":"Καθημερινά 07:30 — 02:00",
+    "find.r4.l":"Στάση","find.r4.v":"5 λεπτά από Κεντρική Πλατεία",
+    "find.r5.l":"Social",
+    "find.cta.dir":"Οδηγίες ↗","find.cta.call":"Κάλεσε μας",
+    "footer.tag":"Καφές την αυγή. Negroni μετά τη δύση. Πυρσινέλα 20, Ιωάννινα — από τις 7:30 το πρωί.",
+    "footer.c1.h":"Επισκεφθείτε","footer.c1.l1":"Πυρσινέλα 20","footer.c1.l2":"Ιωάννινα 453 32",
+    "footer.c2.h":"Ώρες","footer.c2.l1":"Δευ — Παρ · 07:30 — 02:00","footer.c2.l2":"Σαβ — Κυρ · 09:00 — 02:00","footer.c2.l3":"Πετ φρέντλι",
+    "footer.c3.h":"Επαφή",
+    "footer.legal":"Σχεδιάστηκε στα Ιωάννινα · Designed in Ioannina",
+    "pill.open":"Ανοιχτά · μέχρι 02:00","pill.closed":"Κλειστά · ανοίγει 07:30"
+  },
+  en: {
+    "nav.about":"Why Us","nav.place":"The Place","nav.daynight":"Day & Night","nav.signatures":"Signatures","nav.gallery":"Gallery","nav.find":"Find Us","nav.cta":"Call",
+    "hero.eyebrow":"Coffee · Cocktails · Wine · since 2017",
+    "hero.h":'Coffee at sunrise.<br/><span class="it">Negronis</span> after&nbsp;sunset.',
+    "hero.sub":"Pyrsinela 20, Ioannina · From 7:30 AM",
+    "hero.cta":'<span>See the menu</span><span class="arrow"></span>',
+    "hero.metaPlace":"Pyrsinela 20","hero.metaCity":"Ioannina 453 32",
+    "hero.scrollHint":"Drag for time of day · Scroll to be served",
+    "quick.hours.l":"Hours","quick.hours.v":"07:30 — 02:00",
+    "quick.addr.l":"Address","quick.addr.v":"Pyrsinela 20, Ioannina",
+    "quick.phone.l":"Phone","quick.phone.v":"2651 023687",
+    "quick.dog.l":"Pet friendly","quick.dog.v":"Dogs welcome",
+    "place.eyebrow":"The Place · Pyrsinela 20",
+    "place.h":'A corner <span class="it">of lamplight</span> and vine.',
+    "place.p1":"A breath past the square's chatter — a threshold, an awning, and a counter that smells of coffee until noon and of orange-peel Negroni late into the night. We sit down at 7:30.",
+    "place.p2":"We serve Greek coffee, brunch, and after dark a careful list of Epirus wines — plus every classic cocktail exactly as it was written.",
+    "place.p3":'<a class="ink-link" href="#daynight">See how the menu turns</a> as the light tilts.',
+    "dn.eyebrow":"Day & Night · Two menus, one table",
+    "dn.day.tag":"07:30 — 17:00 · Day",
+    "dn.day.h":'<span class="it">Coffee</span><br/>& Brunch',
+    "dn.day.lede":"Greek in the briki, espresso pulled on the day's grind, and a brunch that's served without hurry.",
+    "dn.day.m1":"Greek Coffee","dn.day.m2":"Espresso Doppio","dn.day.m3":"Hot Chocolate","dn.day.m4":"Brunch of the day","dn.day.cta":"See day menu",
+    "dn.night.tag":"17:00 — 02:00 · Night",
+    "dn.night.h":'<span class="it">Negroni</span><br/>& Wine',
+    "dn.night.lede":"Classic cocktails made the way they were written. A wine list from Epirus worth the second glass.",
+    "dn.night.m1":"Negroni","dn.night.m2":"Aperol Spritz","dn.night.m3":"Dry Martini","dn.night.m4":"Wine by the glass","dn.night.cta":"See night menu",
+    "sig.eyebrow":"Signatures · Six pours we put our name on",
+    "sig.h":'Six pours,<br/><span class="it">our signature.</span>',
+    "sig.p":"From the first sip of morning coffee to the Negroni that holds the evening upright. Scroll right.",
+    "sig.cat.coffee":"Coffee","sig.cat.brunch":"Brunch","sig.cat.chocolate":"Cup","sig.cat.cocktail":"Cocktail","sig.cat.aperitif":"Aperitif","sig.cat.wine":"Wine",
+    "sig.1.n":"Greek, Sweet","sig.1.d":"Briki, copper, patience. Served with water and a small sweet.","sig.1.i":"Freshly ground · No sugar",
+    "sig.2.n":"Lemon & Thyme","sig.2.d":"Warm lemon tea with Ioannina honey and a sprig of thyme. Morning liturgy.","sig.2.i":"Lemon · Honey · Thyme",
+    "sig.3.n":"Hot Chocolate","sig.3.d":"Dark 70%, a pinch of salt, a crack of pepper. More serious than it sounds.","sig.3.i":"Dark 70% · Salt · Pepper",
+    "sig.4.n":"House Negroni","sig.4.d":"Equal parts, stirred. Burnt orange peel passed over a crystal cube.","sig.4.i":"Gin · Vermouth · Campari",
+    "sig.5.n":"Aperol Spritz","sig.5.d":"Prosecco, Aperol, soda, a slice of orange. For when the sun leans west.","sig.5.i":"Aperol · Prosecco · Soda",
+    "sig.6.n":"Debina Zitsa","sig.6.d":"An Epirus white with lemon-blossom and stone on the nose. Chilled, tall glass.","sig.6.i":"Debina · Zitsa PDO",
+    "accent.q":"Call it a liturgy. Call it a first drink. It's both.","accent.a":"St. George · Holy Spirits",
+    "about.eyebrow":"Why us · Γιατί εμάς",
+    "about.h":'Why <span class="it">St. George</span> is the meeting in Ioannina.',
+    "about.b1.h":"Aesthetic",
+    "about.b1.p":"<strong>St. George</strong> is more than a bar — it's a slip into another era. Every detail is curated to deepen the experience.",
+    "about.b2.h":"We Love What We Do",
+    "about.b2.p":"For us, hospitality isn't a job — it's a passion. It shows in every cocktail we pour and every good morning.",
+    "about.b3.h":"We Focus on the Experience",
+    "about.b3.p":"We care how the service makes you feel. A positive, particular experience where you belong to the room.",
+    "about.b4.h":"Hospitality First",
+    "about.b4.p":"Our team is dedicated to attentive, personal service — so your time here is something more than ordinary.",
+    "gallery.eyebrow":"Gallery · Inside the room",
+    "gallery.h":'A <span class="it">peek</span> inside St. George.',
+    "find.eyebrow":"Find Us · Pyrsinela 20",
+    "find.h":'Come <span class="it">drink</span> one with us.',
+    "find.r1.l":"Address","find.r1.v":"Pyrsinela 20, Ioannina 453 32",
+    "find.r2.l":"Phone","find.r2.v":"2651 023687",
+    "find.r3.l":"Hours","find.r3.v":"Daily 07:30 — 02:00",
+    "find.r4.l":"Walk","find.r4.v":"5 min from Central Square",
+    "find.r5.l":"Social",
+    "find.cta.dir":"Directions ↗","find.cta.call":"Call us",
+    "footer.tag":"Coffee at sunrise. Negronis after sunset. Pyrsinela 20, Ioannina — from 7:30 in the morning.",
+    "footer.c1.h":"Visit","footer.c1.l1":"Pyrsinela 20","footer.c1.l2":"Ioannina 453 32",
+    "footer.c2.h":"Hours","footer.c2.l1":"Mon — Fri · 07:30 — 02:00","footer.c2.l2":"Sat — Sun · 09:00 — 02:00","footer.c2.l3":"Pet friendly",
+    "footer.c3.h":"Contact",
+    "footer.legal":"Designed in Ioannina",
+    "pill.open":"Open · until 02:00","pill.closed":"Closed · opens 07:30"
+  }
+};
+
+/* =========================================================
+   I18N TOGGLE
+   ========================================================= */
+let lang = sessionStorage.getItem('sg.lang') || 'el';
+function applyLang(next){
+  lang = next;
+  document.documentElement.setAttribute('lang', lang);
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k = el.getAttribute('data-i18n');
+    const v = copy[lang][k];
+    if (v != null) el.innerHTML = v;
+  });
+  document.getElementById('lang-el').classList.toggle('is-on', lang==='el');
+  document.getElementById('lang-el').setAttribute('aria-pressed', lang==='el');
+  document.getElementById('lang-en').classList.toggle('is-on', lang==='en');
+  document.getElementById('lang-en').setAttribute('aria-pressed', lang==='en');
+  sessionStorage.setItem('sg.lang', lang);
+  // re-split headlines
+  splitHeadlines();
+  updatePill();
+}
+document.getElementById('lang-el').addEventListener('click', ()=>applyLang('el'));
+document.getElementById('lang-en').addEventListener('click', ()=>applyLang('en'));
+
+/* =========================================================
+   CHARACTER REVEAL (lightweight — no SplitType dependency needed)
+   ========================================================= */
+function splitHeadlines(){
+  document.querySelectorAll('[data-reveal]').forEach(el=>{
+    if (el.dataset.split === '1' && !el.dataset.langDirty) return;
+    el.dataset.split = '1'; el.dataset.langDirty = '';
+    // Preserve inner HTML structure (spans with .it, <br>, &nbsp;)
+    const html = el.innerHTML;
+    // Walk text nodes only
+    const tmp = document.createElement('div');
+    tmp.innerHTML = html;
+    const wrapNode = (root) => {
+      Array.from(root.childNodes).forEach(node=>{
+        if (node.nodeType === Node.TEXT_NODE){
+          const text = node.textContent;
+          const frag = document.createDocumentFragment();
+          // split by space, keep words intact for wrap
+          text.split(/(\s+)/).forEach(word=>{
+            if (/^\s+$/.test(word)){
+              frag.appendChild(document.createTextNode(word));
+              return;
+            }
+            const wSpan = document.createElement('span');
+            wSpan.className = 'word';
+            [...word].forEach(ch=>{
+              const c = document.createElement('span');
+              c.className = 'char';
+              c.textContent = ch;
+              wSpan.appendChild(c);
+            });
+            frag.appendChild(wSpan);
+          });
+          node.parentNode.replaceChild(frag, node);
+        } else if (node.nodeType === Node.ELEMENT_NODE && node.tagName !== 'BR'){
+          wrapNode(node);
+        }
+      });
+    };
+    wrapNode(tmp);
+    el.innerHTML = tmp.innerHTML;
+  });
+  // Trigger reveal for any already-in-view
+  observeReveals();
+}
+
+let revealObserver;
+function observeReveals(){
+  if (revealObserver) revealObserver.disconnect();
+  revealObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if (entry.isIntersecting){
+        const el = entry.target;
+        const chars = el.querySelectorAll('.char');
+        chars.forEach((c,i)=>{
+          setTimeout(()=>c.classList.add('is-in'), i*30);
+        });
+        revealObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('[data-reveal]').forEach(el=>revealObserver.observe(el));
+}
+
+/* =========================================================
+   PALETTE INTERPOLATION (DAY <-> NIGHT)
+   Scrubber range: 6:00 (360 min) → 26:00 (1560 min) = 1200 minutes window.
+   t = 0 fully day; t = 1 fully night.
+   ========================================================= */
+const tokens = {
+  bg:    ['#faf6ee','#0d0a06'],
+  ink:   ['#14110d','#f0e8d6'],
+  block: ['#efe9dc','#19140d'],
+  block2:['#ddd4be','#2a2218'],
+  line:  ['#b9ae93','#3d3424']
+};
+function hexToRgb(h){
+  const x = h.replace('#','');
+  return [parseInt(x.slice(0,2),16), parseInt(x.slice(2,4),16), parseInt(x.slice(4,6),16)];
+}
+function rgbToHex(r,g,b){
+  return '#' + [r,g,b].map(v=>{
+    const s = Math.max(0,Math.min(255,Math.round(v))).toString(16);
+    return s.length===1 ? '0'+s : s;
+  }).join('');
+}
+function mix(a,b,t){
+  const A = hexToRgb(a), B = hexToRgb(b);
+  return rgbToHex(A[0]+(B[0]-A[0])*t, A[1]+(B[1]-A[1])*t, A[2]+(B[2]-A[2])*t);
+}
+// Smooth curve so day and night feel like plateaus with a transition window
+function dayNightT(minutes){
+  // minutes since midnight. Day plateau 8:00–17:00, twilight transition 17:00–20:00, night plateau 20:00–06:00, dawn 06:00–08:00.
+  const m = ((minutes % 1440) + 1440) % 1440;
+  if (m >= 480 && m < 1020) return 0;     // 8:00–17:00 day
+  if (m >= 1020 && m < 1200) return (m-1020)/180;  // 17:00–20:00 dusk → 1
+  if (m >= 1200 || m < 360) return 1;     // 20:00–06:00 night
+  if (m >= 360 && m < 480) return 1 - (m-360)/120; // 06:00–08:00 dawn → 0
+  return 0;
+}
+function setPalette(t){
+  const root = document.documentElement.style;
+  root.setProperty('--bg',     mix(tokens.bg[0],     tokens.bg[1],     t));
+  root.setProperty('--ink',    mix(tokens.ink[0],    tokens.ink[1],    t));
+  root.setProperty('--block',  mix(tokens.block[0],  tokens.block[1],  t));
+  root.setProperty('--block-2',mix(tokens.block2[0], tokens.block2[1], t));
+  root.setProperty('--line',   mix(tokens.line[0],   tokens.line[1],   t));
+  document.body.classList.toggle('is-night', t > 0.55);
+}
+
+function updateHeroScrollFX(){
+  const wrap = document.querySelector('.hero-sticky-wrap');
+  if (!wrap) return;
+  const r = wrap.getBoundingClientRect();
+  const range = Math.max(1, r.height - window.innerHeight);
+  const p = Math.max(0, Math.min(1, -r.top / range));
+  document.documentElement.style.setProperty('--hero-scroll', String(p));
+  document.documentElement.style.setProperty('--hero-shift', `${(p * -18).toFixed(2)}px`);
+}
+
+/* =========================================================
+   SCRUBBER
+   Range: 6:00 (=360) → 26:00 (=1560)  => 1200 minutes
+   ========================================================= */
+const SCRUB_MIN = 360, SCRUB_MAX = 1560;
+const SCRUB_PAD = 14;
+let scrubMinutes = parseInt(sessionStorage.getItem('sg.scrub')||'NaN', 10);
+if (isNaN(scrubMinutes)){
+  const now = new Date();
+  let m = now.getHours()*60 + now.getMinutes();
+  if (m < SCRUB_MIN) m += 1440; // map early-morning before 6am into 24-26
+  scrubMinutes = Math.max(SCRUB_MIN, Math.min(SCRUB_MAX, m));
+}
+
+const scrubEl = document.getElementById('scrub');
+const scrubKnob = document.getElementById('scrubKnob');
+const scrubLabel = document.getElementById('scrubLabel');
+
+function fmtClock(min){
+  const m = ((min % 1440) + 1440) % 1440;
+  const hh = Math.floor(m/60); const mm = m%60;
+  return String(hh).padStart(2,'0') + ':' + String(mm).padStart(2,'0');
+}
+function renderScrub(){
+  if (!scrubEl || !scrubKnob || !scrubLabel) return;
+  const rect = scrubEl.getBoundingClientRect();
+  const usable = Math.max(1, rect.width - SCRUB_PAD * 2);
+  const ratio = (scrubMinutes - SCRUB_MIN) / (SCRUB_MAX - SCRUB_MIN);
+  const r = Math.max(0, Math.min(1, ratio));
+  scrubKnob.style.left = (SCRUB_PAD + r * usable) + 'px';
+  scrubLabel.textContent = fmtClock(scrubMinutes);
+  scrubEl.setAttribute('aria-valuenow', String(scrubMinutes - SCRUB_MIN));
+  scrubEl.setAttribute('aria-valuetext', fmtClock(scrubMinutes));
+  const t = dayNightT(scrubMinutes);
+  setPalette(t);
+  document.documentElement.style.setProperty('--hero-blend', String(t));
+  sessionStorage.setItem('sg.scrub', String(scrubMinutes));
+  updatePill();
+}
+
+let scrubDragging = false;
+
+function pointerToMinutes(clientX){
+  if (!scrubEl) return scrubMinutes;
+  const rect = scrubEl.getBoundingClientRect();
+  const usable = Math.max(1, rect.width - SCRUB_PAD * 2);
+  const x = clientX - rect.left - SCRUB_PAD;
+  const r = Math.max(0, Math.min(1, x / usable));
+  return Math.round(SCRUB_MIN + r * (SCRUB_MAX - SCRUB_MIN));
+}
+
+function scrubPointerEnd(e){
+  if (!scrubDragging || !scrubEl) return;
+  scrubDragging = false;
+  scrubEl.classList.remove('is-dragging');
+  if (typeof e.pointerId === 'number'){
+    try { scrubEl.releasePointerCapture(e.pointerId); } catch(_){}
+  }
+}
+
+if (scrubEl && scrubKnob && scrubLabel){
+  scrubEl.addEventListener('pointerdown', (e)=>{
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    scrubDragging = true;
+    scrubEl.classList.add('is-dragging');
+    try { scrubEl.setPointerCapture(e.pointerId); } catch(_){}
+    scrubMinutes = pointerToMinutes(e.clientX);
+    renderScrub();
+  });
+  scrubEl.addEventListener('pointermove', (e)=>{
+    if (!scrubDragging) return;
+    scrubMinutes = pointerToMinutes(e.clientX);
+    renderScrub();
+  });
+  scrubEl.addEventListener('pointerup', scrubPointerEnd);
+  scrubEl.addEventListener('pointercancel', scrubPointerEnd);
+  scrubEl.addEventListener('lostpointercapture', ()=>{
+    scrubDragging = false;
+    if (scrubEl) scrubEl.classList.remove('is-dragging');
+  });
+  scrubEl.addEventListener('keydown', (e)=>{
+    const step = e.shiftKey ? 60 : 15;
+    if (e.key === 'ArrowLeft'){ scrubMinutes = Math.max(SCRUB_MIN, scrubMinutes - step); renderScrub(); e.preventDefault(); }
+    if (e.key === 'ArrowRight'){ scrubMinutes = Math.min(SCRUB_MAX, scrubMinutes + step); renderScrub(); e.preventDefault(); }
+  });
+}
+
+window.addEventListener('resize', ()=>{ renderScrub(); }, { passive: true });
+window.addEventListener('resize', ()=>{ updateHeroScrollFX(); }, { passive: true });
+window.addEventListener('scroll', updateHeroScrollFX, { passive: true });
+
+/* =========================================================
+   OPEN / CLOSED PILL
+   Hours: 07:30 (450) → 02:00 next day (1560)
+   ========================================================= */
+const OPEN_MIN = 450, CLOSE_MIN = 1560;
+function updatePill(){
+  const pill = document.getElementById('pill');
+  const txt = document.getElementById('pillText');
+  if (!pill || !txt) return;
+  const m = scrubMinutes;
+  const open = m >= OPEN_MIN && m <= CLOSE_MIN;
+  pill.classList.toggle('is-open', open);
+  pill.classList.toggle('is-closed', !open);
+  txt.textContent = open ? copy[lang]['pill.open'] : copy[lang]['pill.closed'];
+}
+
+/* =========================================================
+   NAV STUCK STATE
+   ========================================================= */
+const nav = document.getElementById('nav');
+const hero = document.getElementById('hero');
+const navStickyTarget = document.querySelector('.hero-sticky-wrap') || hero;
+const navObserver = new IntersectionObserver(([entry])=>{
+  nav.classList.toggle('is-stuck', !entry.isIntersecting);
+}, { rootMargin: '-72px 0px 0px 0px' });
+navObserver.observe(navStickyTarget);
+
+/* =========================================================
+   MAP PIN — scale in
+   ========================================================= */
+const mapPin = document.getElementById('mapPin');
+new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if (e.isIntersecting){
+      mapPin.animate(
+        [{ transform: 'translate(-50%,-50%) scale(0)' },{ transform: 'translate(-50%,-50%) scale(1)' }],
+        { duration: 800, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'forwards' }
+      );
+      mapPin.classList.add('ready');
+    }
+  });
+}, { threshold: 0.4 }).observe(document.getElementById('map'));
+
+/* =========================================================
+   HORIZONTAL SIGNATURES (GSAP ScrollTrigger)
+   ========================================================= */
+function setupSignatures(){
+  const pin = document.getElementById('sigPin');
+  const track = document.getElementById('sigTrack');
+  const counter = document.getElementById('sigCounter');
+  const bar = document.getElementById('sigBar');
+  if (!window.gsap || !window.ScrollTrigger || window.innerWidth < 880) return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  const total = track.scrollWidth - window.innerWidth + 64;
+  gsap.to(track, {
+    x: () => -(track.scrollWidth - window.innerWidth + 64),
+    ease: 'none',
+    scrollTrigger: {
+      trigger: pin,
+      start: 'top top',
+      end: () => '+=' + (track.scrollWidth - window.innerWidth + 64),
+      pin: true,
+      scrub: 0.6,
+      anticipatePin: 1,
+      invalidateOnRefresh: true,
+      onUpdate: (self)=>{
+        bar.style.width = (self.progress * 100) + '%';
+        const cards = 6;
+        const idx = Math.min(cards, Math.floor(self.progress * cards) + 1);
+        counter.textContent = String(idx).padStart(2,'0') + ' / 06';
+      }
+    }
+  });
+}
+
+function setupHeroVideo(){
+  const video = document.getElementById('heroVideo');
+  if (!video) return;
+  const play = () => video.play().catch(() => {});
+  play();
+  video.addEventListener('canplay', play, { once: true });
+}
+
+function animateHeroIntro(){
+  const items = [
+    '.hero-meta',
+    '.hero-eyebrow',
+    '.hero-headline',
+    '.hero-sub',
+    '.hero-cta',
+    '.hero-bottom-meta'
+  ];
+  if (window.gsap){
+    gsap.set(items, { autoAlpha: 0, y: 22 });
+    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    tl.to('.hero-meta', { autoAlpha: 1, y: 0, duration: .8 })
+      .to('.hero-eyebrow', { autoAlpha: 1, y: 0, duration: .7 }, '-=.45')
+      .to('.hero-headline', { autoAlpha: 1, y: 0, duration: .95 }, '-=.48')
+      .to('.hero-sub', { autoAlpha: 1, y: 0, duration: .7 }, '-=.58')
+      .to('.hero-cta', { autoAlpha: 1, y: 0, duration: .6 }, '-=.45')
+      .to('.hero-bottom-meta', { autoAlpha: 1, y: 0, duration: .7 }, '-=.4');
+  } else {
+    document.querySelectorAll(items.join(',')).forEach((el) => {
+      if (!el) return;
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+    });
+  }
+}
+
+/* =========================================================
+   BOOT
+   ========================================================= */
+function boot(){
+  applyLang(lang);
+  renderScrub();
+  updateHeroScrollFX();
+  setupHeroVideo();
+  animateHeroIntro();
+  setupSignatures();
+  // Fade body in
+  requestAnimationFrame(()=>{
+    document.body.classList.add('is-ready');
+  });
+}
+
+if (document.readyState === 'complete' || document.readyState === 'interactive'){
+  setTimeout(boot, 0);
+} else {
+  document.addEventListener('DOMContentLoaded', boot);
+}
+window.addEventListener('load', ()=>{
+  if (window.ScrollTrigger) ScrollTrigger.refresh();
+});
+</script>
+</body>
+</html>

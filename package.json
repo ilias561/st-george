@@ -1,0 +1,12 @@
+{
+  "name": "st-george-holy-spirits-static",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "images": "node scripts/build-images.mjs",
+    "images:refresh": "node scripts/build-images.mjs --force"
+  },
+  "devDependencies": {
+    "sharp": "^0.33.5"
+  }
+}
