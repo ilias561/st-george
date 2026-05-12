@@ -183,7 +183,8 @@ body.is-night .nav.is-stuck{
   font-family:var(--serif);
   font-size:20px;
   letter-spacing:-0.01em;
-  display:flex; align-items:baseline; gap:8px;
+  display:flex; align-items:center; gap:8px;
+  line-height:1;
   flex:0 0 auto;
 }
 .brand .saint{ font-style:italic; }
@@ -197,12 +198,16 @@ body.is-night .nav.is-stuck{
   margin-left:24px;
 }
 .nav-links a{
-  font-size:12px; text-transform:uppercase; letter-spacing:.14em;
+  font-size:13px;
+  text-transform:none;
+  letter-spacing:0;
+  line-height:1;
+  font-weight:500;
   color: var(--nav-ink);
-  opacity:.72;
+  opacity:1;
   transition: opacity var(--fast);
 }
-.nav-links a:hover{ opacity:1; }
+.nav-links a:hover{ opacity:.82; }
 .nav-right{
   margin-left:auto;
   display:flex; align-items:center; gap:20px;
@@ -378,6 +383,10 @@ body.is-night .nav.is-stuck{
     radial-gradient(circle at 74% 62%, rgba(255,255,255,.2) 0 .9px, transparent 1.1px),
     radial-gradient(circle at 44% 78%, rgba(255,255,255,.16) 0 .8px, transparent 1px);
   background-size: 3px 3px, 4px 4px, 5px 5px;
+}
+.hero-scrim,
+.hero-grain{
+  display:none;
 }
 .hero-inner{
   max-width:var(--maxw);
@@ -1397,7 +1406,6 @@ section.s{
         class="hero-video"
         src="images/hero-stgeorge.mp4"
         poster="images/real-exterior-night.png"
-        autoplay
         muted
         loop
         playsinline
@@ -2284,11 +2292,7 @@ function setupSignatures(){
 }
 
 function setupHeroVideo(){
-  const video = document.getElementById('heroVideo');
-  if (!video) return;
-  const play = () => video.play().catch(() => {});
-  play();
-  video.addEventListener('canplay', play, { once: true });
+  // Intentionally no autoplay; keep poster visible until user interaction.
 }
 
 function animateHeroIntro(){
