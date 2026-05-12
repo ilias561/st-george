@@ -324,7 +324,7 @@ body.is-night .nav.is-stuck{
 .hero-video-wrap{
   position:absolute;
   inset:0;
-  z-index:2;
+  z-index:0;
   overflow:hidden;
 }
 .hero-video{
@@ -332,61 +332,9 @@ body.is-night .nav.is-stuck{
   height:100%;
   object-fit:cover;
   object-position: 50% 45%;
-  transform: scale(calc(1.03 + var(--hero-scroll) * 0.07));
-  filter: saturate(1.08) contrast(1.07) brightness(.8);
-  opacity: .78;
-}
-.hero-photo-stack{
-  position:absolute;
-  inset:0;
-}
-.hero-layer{
-  position:absolute;
-  inset:0;
-  transition: opacity 0.5s cubic-bezier(.22,1,.36,1);
-}
-.hero-layer picture,
-.hero-layer img{
-  width:100%;
-  height:100%;
-  object-fit: cover;
-  object-position: 52% 42%;
-}
-.hero-layer--day{
-  opacity: calc(1 - var(--hero-blend));
-}
-.hero-layer--night{
-  opacity: var(--hero-blend);
-}
-.hero-scrim{
-  position:absolute;
-  inset:0;
-  z-index:3;
-  pointer-events:none;
-  background:
-    linear-gradient(105deg,
-      rgba(8,6,5,.9) 0%,
-      rgba(8,6,5,.58) 38%,
-      rgba(8,6,5,.34) 66%,
-      rgba(8,6,5,.54) 100%),
-    linear-gradient(to top, rgba(6,5,4,.92) 0%, rgba(6,5,4,.4) 35%, transparent 58%);
-}
-.hero-grain{
-  position:absolute;
-  inset:-40px;
-  z-index:4;
-  pointer-events:none;
-  opacity:.11;
-  mix-blend-mode: soft-light;
-  background-image:
-    radial-gradient(circle at 20% 35%, rgba(255,255,255,.26) 0 1px, transparent 1.2px),
-    radial-gradient(circle at 74% 62%, rgba(255,255,255,.2) 0 .9px, transparent 1.1px),
-    radial-gradient(circle at 44% 78%, rgba(255,255,255,.16) 0 .8px, transparent 1px);
-  background-size: 3px 3px, 4px 4px, 5px 5px;
-}
-.hero-scrim,
-.hero-grain{
-  display:none;
+  transform: scale(calc(1.02 + var(--hero-scroll) * 0.06));
+  filter: saturate(1.02) contrast(1.02) brightness(.96);
+  opacity: 1;
 }
 .hero-inner{
   max-width:var(--maxw);
@@ -481,13 +429,10 @@ body.is-night .nav.is-stuck{
   max-width: min(420px, 88vw);
 }
 @media (max-width:880px){
-  .hero-layer img{ object-position: 48% 38%; }
-  .hero-video{ object-position: 56% 45%; opacity:.68; }
-  .hero-grain{ opacity:.08; }
+  .hero-video{ object-position: 56% 45%; opacity:1; }
   .hero-headline-block{ max-width: min(460px, 94vw); }
 }
 @media (prefers-reduced-motion: reduce){
-  .hero-layer{ transition: none; }
   .hero-video{ transform:none; }
   .hero-meta,.hero-headline-block{ transform:none; }
 }
@@ -1405,27 +1350,13 @@ section.s{
         id="heroVideo"
         class="hero-video"
         src="images/hero-stgeorge.mp4"
-        poster="images/real-exterior-night.png"
+        autoplay
         muted
         loop
         playsinline
-        preload="metadata"
+        preload="auto"
       ></video>
     </div>
-    <div class="hero-photo-stack" aria-hidden="true">
-      <div class="hero-layer hero-layer--day">
-        <picture>
-          <img src="images/real-coffees.png" alt="" width="817" height="1024" fetchpriority="high" decoding="async" />
-        </picture>
-      </div>
-      <div class="hero-layer hero-layer--night">
-        <picture>
-          <img src="images/real-exterior-night.png" alt="" width="1024" height="453" decoding="async" />
-        </picture>
-      </div>
-    </div>
-    <div class="hero-scrim"></div>
-    <div class="hero-grain" aria-hidden="true"></div>
   </div>
   <div class="shell hero-inner">
 
@@ -2158,7 +2089,6 @@ function renderScrub(){
   scrubEl.setAttribute('aria-valuetext', fmtClock(scrubMinutes));
   const t = dayNightT(scrubMinutes);
   setPalette(t);
-  document.documentElement.style.setProperty('--hero-blend', String(t));
   sessionStorage.setItem('sg.scrub', String(scrubMinutes));
   updatePill();
 }
